@@ -13,21 +13,19 @@
 
 <p align="center"><img src="assets/nerv-sec-01.svg" alt="01 // VISUAL TELEMETRY" width="100%"></p>
 
-### `SUBSCRIPTION TERMINAL` — `subscription/index.html`
+<p align="center"><img src="assets/nerv-sub-01a.svg" alt="UNIT-01 // SUBSCRIPTION TERMINAL" width="100%"></p>
 
 | DESKTOP (`1440×900`) | MOBILE (`390×844`) |
 | :---: | :---: |
 | <img src="assets/desktop-preview.png" alt="Desktop Subscription Preview" width="600"> | <img src="assets/mobile-preview.png" alt="Mobile Subscription Preview" width="220"> |
 
-### `DECOY RELAY` — `decoy/index.html` (`EMERGENCY` → `ACKNOWLEDGE`)
+<p align="center"><img src="assets/nerv-sub-01b.svg" alt="ALERT // DECOY RELAY" width="100%"></p>
 
 | DESKTOP (`1440×900`) | MOBILE (`390×844`) |
 | :---: | :---: |
 | <img src="assets/decoy-preview.png" alt="EMERGENCY Decoy Desktop Preview" width="600"> | <img src="assets/decoy-mobile-preview.png" alt="EMERGENCY Decoy Mobile Preview" width="220"> |
 
-<p align="center">
-  <sub><b>POST-ACKNOWLEDGE STATE — A.T. FIELD MONITOR</b></sub>
-</p>
+<p align="center"><img src="assets/nerv-sub-01c.svg" alt="POST-ACKNOWLEDGE STATE — A.T. FIELD MONITOR" width="100%"></p>
 
 | DESKTOP (`1440×900`) | MOBILE (`390×844`) |
 | :---: | :---: |
@@ -60,7 +58,7 @@
 
 <p align="center"><img src="assets/nerv-deploy-v1.svg" alt="Umbilical Deployment Sequence" width="100%"></p>
 
-### A. Marzban Subscription Terminal
+<p align="center"><img src="assets/nerv-sub-03a.svg" alt="TARGET A // MARZBAN SUBSCRIPTION TERMINAL" width="100%"></p>
 ```bash
 mkdir -p /var/lib/marzban/templates/subscription
 curl -sL https://raw.githubusercontent.com/xanax01d/nerv-marzban-ui/main/subscription/index.html \
@@ -76,7 +74,7 @@ Restart Marzban:
 docker restart marzban-marzban-1
 ```
 
-### B. Decoy Relay Page (`Nginx` / `tproxy-server`)
+<p align="center"><img src="assets/nerv-sub-03b.svg" alt="TARGET B // DECOY RELAY PAGE" width="100%"></p>
 ```bash
 curl -sL https://raw.githubusercontent.com/xanax01d/nerv-marzban-ui/main/decoy/index.html \
   -o /var/www/html/index.html
@@ -104,6 +102,7 @@ nerv-marzban-ui/
 │   ├── nerv-deploy-v1.svg      # 3-step umbilical deployment pipeline SVG
 │   ├── nerv-credits-v1.svg     # Credits & MIT clearance cards SVG
 │   ├── nerv-sec-01..05.svg     # Section header SVGs
+│   ├── nerv-sub-01..03*.svg    # Tactical sub-header SVGs
 │   ├── nerv-architecture.svg   # Umbilical routing diagram SVG
 │   ├── nerv-divider.svg        # Hazard stripe divider
 │   ├── nerv-end.svg            # NERV / MAGI terminal footer SVG
