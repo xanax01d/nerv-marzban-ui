@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/nerv-banner.svg?v=2" alt="NERV MARZBAN UI Banner" width="100%">
+  <img src="assets/nerv-hero.svg" alt="NERV MARZBAN UI Banner" width="100%">
 </p>
 
 <p align="center">
@@ -95,14 +95,14 @@ nerv-marzban-ui/
 ├── decoy/
 │   └── index.html              # EMERGENCY hex overlay + A.T. Field relay decoy
 ├── assets/
-│   ├── nerv-banner.svg         # Hero SVG banner (NERV emblem + 7-seg clock)
+│   ├── nerv-hero.svg           # Header SVG banner (NERV + TRIAD)
 │   ├── nerv-status-bar.svg     # Tactical status badges SVG
 │   ├── nerv-magi-consensus.svg # Triad consensus & phase harmonics SVG
 │   ├── nerv-themes.svg         # Theme matrix (ORIGINAL / MODERN / MONO)
 │   ├── nerv-sec-01..05.svg     # Section header SVGs
 │   ├── nerv-architecture.svg   # Umbilical routing diagram SVG
 │   ├── nerv-divider.svg        # Hazard stripe divider
-│   ├── nerv-footer.svg         # NERV / MAGI terminal footer SVG
+│   ├── nerv-end.svg            # NERV / MAGI terminal footer SVG
 │   └── *-preview.png           # Desktop & mobile screenshots
 ├── LICENSE                     # MIT License
 └── README.md
@@ -120,4 +120,4 @@ nerv-marzban-ui/
 
 Licensed under the [MIT License](LICENSE).
 
-<p align="center"><img src="assets/nerv-footer.svg?v=2" alt="NERV Footer" width="100%"></p>
+<p align="center"><img src="assets/nerv-end.svg" alt="NERV Footer" width="100%"></p>
