@@ -20,9 +20,10 @@
 | <img src="assets/desktop-preview.png" alt="Desktop Subscription Preview" width="600"> | <img src="assets/mobile-preview.png" alt="Mobile Subscription Preview" width="220"> |
 
 ### Decoy Page (`EMERGENCY` Overlay)
-<p align="center">
-  <img src="assets/decoy-preview.png" alt="EMERGENCY Decoy Preview" width="760">
-</p>
+
+| Desktop (`1440×900`) | Mobile |
+| :---: | :---: |
+| <img src="assets/decoy-preview.png" alt="EMERGENCY Decoy Desktop Preview" width="600"> | <img src="assets/decoy-mobile-preview.png" alt="EMERGENCY Decoy Mobile Preview" width="220"> |
 
 ---
 
