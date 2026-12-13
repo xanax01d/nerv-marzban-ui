@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 156" width="100%" height="156">
+  <defs>
+    <pattern id="gridD" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#5ef2a0" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+    <pattern id="scanD" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="2" fill="#000000" opacity="0.32"/>
+    </pattern>
+    <style>
+      .m { font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-weight: 700; letter-spacing: 0.1em; }
+      .h { font-family: 'Arial Narrow', 'Impact', sans-serif; font-weight: 900; letter-spacing: 0.08em; }
+      @keyframes flowD { 0% { transform: translateX(0); opacity: 0; } 20% { opacity: 1; } 80% { opacity: 1; } 100% { transform: translateX(30px); opacity: 0; } }
+      .fd1 { animation: flowD 1.4s linear infinite; }
+      .fd2 { animation: flowD 1.4s linear infinite 0.5s; }
+    </style>
+  </defs>
+
+  <rect width="960" height="156" fill="#050403"/>
+  <rect width="960" height="156" fill="url(#gridD)"/>
+  <rect x="1" y="1" width="958" height="154" fill="none" stroke="#5ef2a0" stroke-opacity="0.4" stroke-width="1.2"/>
+
+  <!-- Top bar -->
+  <rect x="1" y="1" width="958" height="24" fill="#06120b"/>
+  <line x1="1" y1="25" x2="959" y2="25" stroke="#5ef2a0" stroke-opacity="0.35"/>
+  <text x="14" y="17" fill="#5ef2a0" font-size="10.5" class="m">UMBILICAL DEPLOYMENT SEQUENCE // 接続手順</text>
+  <text x="946" y="17" text-anchor="end" fill="#ff8c14" font-size="10" class="m">3-STEP HOT SWAP · ZERO BUILD</text>
+
+  <!-- Step 01 -->
+  <g transform="translate(16,38)">
+    <polygon points="0,0 264,0 278,14 278,102 0,102" fill="#090705"/>
+    <polygon points="0,0 264,0 278,14 278,22 0,22" fill="#1a0e04"/>
+    <polygon points="0,0 264,0 278,14 278,102 0,102" fill="none" stroke="#ff8c14" stroke-width="1.2"/>
+    <text x="12" y="15" fill="#ff8c14" font-size="10" class="m">STEP 01 // FETCH TEMPLATE</text>
+    <text x="12" y="47" fill="#ffd9b3" font-size="18" class="h">CURL → SUBSCRIPTION</text>
+    <text x="12" y="69" fill="#ff8c14" opacity="0.85" font-size="10" class="m">/var/lib/marzban/templates/</text>
+    <text x="12" y="88" fill="#5ef2a0" font-size="9.5" class="m">+ optional decoy/index.html</text>
+  </g>
+
+  <!-- Connector 1 -> 2 -->
+  <line x1="298" y1="89" x2="338" y2="89" stroke="#ff8c14" stroke-width="2" stroke-opacity="0.5"/>
+  <polygon points="334,84 342,89 334,94" fill="#ff8c14"/>
+  <rect x="298" y="86" width="8" height="6" fill="#5ef2a0" class="fd1"/>
+
+  <!-- Step 02 -->
+  <g transform="translate(342,38)">
+    <polygon points="0,0 264,0 278,14 278,102 0,102" fill="#090606"/>
+    <polygon points="0,0 264,0 278,14 278,22 0,22" fill="#1d0707"/>
+    <polygon points="0,0 264,0 278,14 278,102 0,102" fill="none" stroke="#ef2318" stroke-width="1.2"/>
+    <text x="12" y="15" fill="#ef2318" font-size="10" class="m">STEP 02 // BIND .ENV</text>
+    <text x="12" y="47" fill="#ffd9b3" font-size="18" class="h">REGISTER JINJA2 PATH</text>
+    <text x="12" y="69" fill="#ef2318" opacity="0.9" font-size="10" class="m">CUSTOM_TEMPLATES_DIRECTORY</text>
+    <text x="12" y="88" fill="#ff8c14" font-size="9.5" class="m">SUBSCRIPTION_PAGE_TEMPLATE</text>
+  </g>
+
+  <!-- Connector 2 -> 3 -->
+  <line x1="624" y1="89" x2="664" y2="89" stroke="#5ef2a0" stroke-width="2" stroke-opacity="0.5"/>
+  <polygon points="660,84 668,89 660,94" fill="#5ef2a0"/>
+  <rect x="624" y="86" width="8" height="6" fill="#38bdf8" class="fd2"/>
+
+  <!-- Step 03 -->
+  <g transform="translate(668,38)">
+    <polygon points="0,0 262,0 276,14 276,102 0,102" fill="#050d08"/>
+    <polygon points="0,0 262,0 276,14 276,22 0,22" fill="#072113"/>
+    <polygon points="0,0 262,0 276,14 276,102 0,102" fill="none" stroke="#5ef2a0" stroke-width="1.2"/>
+    <text x="12" y="15" fill="#5ef2a0" font-size="10" class="m">STEP 03 // ACTIVATE LINK</text>
+    <text x="12" y="47" fill="#5ef2a0" font-size="18" class="h">RESTART &amp; SYNC</text>
+    <text x="12" y="69" fill="#38bdf8" font-size="10" class="m">docker restart marzban</text>
+    <text x="12" y="88" fill="#ff8c14" font-size="9.5" class="m">STATUS: A.T. FIELD ONLINE</text>
+  </g>
+
+  <rect width="960" height="156" fill="url(#scanD)" pointer-events="none"/>
+</svg>

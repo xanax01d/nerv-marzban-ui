@@ -58,6 +58,8 @@
 
 <p align="center"><img src="assets/nerv-sec-03.svg" alt="03 // UMBILICAL DEPLOYMENT" width="100%"></p>
 
+<p align="center"><img src="assets/nerv-deploy-v1.svg" alt="Umbilical Deployment Sequence" width="100%"></p>
+
 ### A. Marzban Subscription Terminal
 ```bash
 mkdir -p /var/lib/marzban/templates/subscription
@@ -96,9 +98,11 @@ nerv-marzban-ui/
 │   └── index.html              # EMERGENCY hex overlay + A.T. Field relay decoy
 ├── assets/
 │   ├── nerv-hero.svg           # Header SVG banner (NERV + TRIAD)
-│   ├── nerv-status-bar.svg     # Tactical status badges SVG
-│   ├── nerv-magi-consensus.svg # Triad consensus & phase harmonics SVG
-│   ├── nerv-themes.svg         # Theme matrix (ORIGINAL / MODERN / MONO)
+│   ├── nerv-status-bar-v2.svg  # Tactical status badges SVG
+│   ├── nerv-magi-v3.svg        # Triad consensus & phase harmonics SVG
+│   ├── nerv-themes-v3.svg      # Theme matrix (ORIGINAL / MODERN / MONO)
+│   ├── nerv-deploy-v1.svg      # 3-step umbilical deployment pipeline SVG
+│   ├── nerv-credits-v1.svg     # Credits & MIT clearance cards SVG
 │   ├── nerv-sec-01..05.svg     # Section header SVGs
 │   ├── nerv-architecture.svg   # Umbilical routing diagram SVG
 │   ├── nerv-divider.svg        # Hazard stripe divider
@@ -111,6 +115,8 @@ nerv-marzban-ui/
 <p align="center"><img src="assets/nerv-divider.svg" width="100%" alt="divider"></p>
 
 <p align="center"><img src="assets/nerv-sec-05-v2.svg" alt="05 // REFERENCES &amp; LICENSE" width="100%"></p>
+
+<p align="center"><img src="assets/nerv-credits-v1.svg" alt="External Synapse Links &amp; MIT Clearance" width="100%"></p>
 
 - **UI Inspiration & Design System:** [EVA-UI](https://www.ff.bio/ui/evangelion) by Soham Waychal (`ff.bio`)
 - **VPN Panel:** [Gozargah/Marzban](https://github.com/Gozargah/Marzban)

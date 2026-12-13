@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 76" width="100%" height="76">
+  <defs>
+    <pattern id="scC" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="2" fill="#000000" opacity="0.32"/>
+    </pattern>
+    <style>
+      .m { font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-weight: 700; letter-spacing: 0.09em; }
+      .h { font-family: 'Arial Narrow', 'Impact', sans-serif; font-weight: 900; letter-spacing: 0.08em; }
+    </style>
+  </defs>
+  <rect width="960" height="76" fill="#050403"/>
+
+  <!-- Card 1: EVA-UI -->
+  <g transform="translate(0,4)">
+    <polygon points="0,0 172,0 184,12 184,68 0,68" fill="#0b0704"/>
+    <polygon points="0,0 172,0 184,12 184,18 0,18" fill="#1a0e04"/>
+    <polygon points="0,0 172,0 184,12 184,68 0,68" fill="none" stroke="#ff8c14" stroke-width="1.2"/>
+    <text x="10" y="13" fill="#ff8c14" font-size="9" class="m">DESIGN SYSTEM</text>
+    <text x="10" y="40" fill="#ffd9b3" font-size="16" class="h">EVA-UI // FF.BIO</text>
+    <text x="10" y="57" fill="#ff8c14" opacity="0.8" font-size="9" class="m">Soham Waychal</text>
+  </g>
+
+  <!-- Card 2: MARZBAN -->
+  <g transform="translate(194,4)">
+    <polygon points="0,0 172,0 184,12 184,68 0,68" fill="#0d0505"/>
+    <polygon points="0,0 172,0 184,12 184,18 0,18" fill="#1d0707"/>
+    <polygon points="0,0 172,0 184,12 184,68 0,68" fill="none" stroke="#ef2318" stroke-width="1.2"/>
+    <text x="10" y="13" fill="#ef2318" font-size="9" class="m">VPN CORE</text>
+    <text x="10" y="40" fill="#ffd9b3" font-size="16" class="h">MARZBAN PANEL</text>
+    <text x="10" y="57" fill="#ef2318" opacity="0.85" font-size="9" class="m">Gozargah // Jinja2</text>
+  </g>
+
+  <!-- Card 3: TPROXY -->
+  <g transform="translate(388,4)">
+    <polygon points="0,0 172,0 184,12 184,68 0,68" fill="#040b10"/>
+    <polygon points="0,0 172,0 184,12 184,18 0,18" fill="#071a26"/>
+    <polygon points="0,0 172,0 184,12 184,68 0,68" fill="none" stroke="#38bdf8" stroke-width="1.2"/>
+    <text x="10" y="13" fill="#38bdf8" font-size="9" class="m">RELAY DECOY</text>
+    <text x="10" y="40" fill="#ffd9b3" font-size="16" class="h">TPROXY-SERVER</text>
+    <text x="10" y="57" fill="#38bdf8" opacity="0.85" font-size="9" class="m">Telegram Desktop</text>
+  </g>
+
+  <!-- Card 4: QRCODE.JS -->
+  <g transform="translate(582,4)">
+    <polygon points="0,0 172,0 184,12 184,68 0,68" fill="#050d08"/>
+    <polygon points="0,0 172,0 184,12 184,18 0,18" fill="#072113"/>
+    <polygon points="0,0 172,0 184,12 184,68 0,68" fill="none" stroke="#5ef2a0" stroke-width="1.2"/>
+    <text x="10" y="13" fill="#5ef2a0" font-size="9" class="m">OPTICAL MATRIX</text>
+    <text x="10" y="40" fill="#ffd9b3" font-size="16" class="h">QRCODE.JS 1.0</text>
+    <text x="10" y="57" fill="#5ef2a0" opacity="0.85" font-size="9" class="m">Client QR Render</text>
+  </g>
+
+  <!-- Card 5: MIT LICENSE -->
+  <g transform="translate(776,4)">
+    <polygon points="0,0 172,0 184,12 184,68 0,68" fill="#0b0704"/>
+    <polygon points="0,0 172,0 184,12 184,18 0,18" fill="#1a0e04"/>
+    <polygon points="0,0 172,0 184,12 184,68 0,68" fill="none" stroke="#ff8c14" stroke-width="1.2"/>
+    <text x="10" y="13" fill="#ff8c14" font-size="9" class="m">CLEARANCE</text>
+    <text x="10" y="40" fill="#ff8c14" font-size="16" class="h">MIT LICENSE</text>
+    <text x="10" y="57" fill="#ffd9b3" opacity="0.8" font-size="9" class="m">Open Source 2026</text>
+  </g>
+
+  <rect width="960" height="76" fill="url(#scC)" pointer-events="none"/>
+</svg>
