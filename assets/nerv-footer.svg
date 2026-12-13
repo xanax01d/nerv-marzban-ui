@@ -1,42 +1,68 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 96" width="100%" height="96">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 116" width="100%" height="116">
   <defs>
     <pattern id="hazF" width="20" height="20" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-      <rect width="10" height="20" fill="#ff8c14" opacity="0.82"/>
+      <rect width="10" height="20" fill="#ff8c14" opacity="0.88"/>
       <rect x="10" width="10" height="20" fill="#050403"/>
     </pattern>
-    <pattern id="scanF" width="4" height="4" patternUnits="userSpaceOnUse">
-      <rect width="4" height="2" fill="#000000" opacity="0.35"/>
+    <pattern id="hexF" width="32" height="27.7" patternUnits="userSpaceOnUse">
+      <polygon points="16,1 31,9 31,18.7 16,26.7 1,18.7 1,9" fill="none" stroke="#ff8c14" stroke-opacity="0.09" stroke-width="1"/>
     </pattern>
+    <pattern id="scanF" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="2" fill="#000000" opacity="0.34"/>
+    </pattern>
+    <filter id="glowF" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="2.2" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
     <style>
       .t { font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-weight: 700; letter-spacing: 0.14em; }
-      .h { font-family: 'Arial Narrow', 'Impact', sans-serif; font-weight: 900; letter-spacing: 0.12em; }
-      @keyframes rec { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0.25; } }
-      .pulse { animation: rec 1.3s infinite; }
+      .h { font-family: 'Arial Narrow', 'Impact', sans-serif; font-weight: 900; letter-spacing: 0.1em; }
+      .nerv-f { font-family: 'Times New Roman', Georgia, serif; font-weight: 900; letter-spacing: -0.04em; }
+      @keyframes blinkF { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0.25; } }
+      .bf1 { animation: blinkF 1.6s infinite; }
+      .bf2 { animation: blinkF 2.2s infinite 0.5s; }
+      .bf3 { animation: blinkF 1.9s infinite 1.0s; }
     </style>
   </defs>
 
-  <rect width="960" height="96" fill="#050403"/>
-  <rect x="0" y="0" width="960" height="7" fill="url(#hazF)"/>
-  <rect x="0" y="89" width="960" height="7" fill="url(#hazF)"/>
-  <rect x="1" y="7" width="958" height="82" fill="none" stroke="#ff8c14" stroke-opacity="0.4" stroke-width="1"/>
+  <rect width="960" height="116" fill="#050403"/>
+  <rect width="960" height="116" fill="url(#hexF)"/>
+  <rect x="0" y="0" width="960" height="8" fill="url(#hazF)"/>
+  <rect x="0" y="108" width="960" height="8" fill="url(#hazF)"/>
+  <rect x="1" y="8" width="958" height="100" fill="none" stroke="#ff8c14" stroke-opacity="0.45" stroke-width="1.2"/>
 
-  <!-- Left red emergency glyph -->
-  <g transform="translate(24,24)">
-    <polygon points="20,2 38,34 2,34" fill="none" stroke="#ef2318" stroke-width="2" class="pulse"/>
-    <polygon points="20,10 30,29 10,29" fill="#ef2318" opacity="0.9"/>
+  <!-- Left NERV Logo Emblem (instead of plain triangle) -->
+  <g transform="translate(20,17)" filter="url(#glowF)">
+    <path d="M 8,62 C 6,50 12,44 18,41 C 10,33 11,21 21,16 C 20,9 28,3 37,6 C 40,1 49,3 50,10 C 41,16 35,26 34,38 L 28,33 L 33,44 C 33,52 36,58 41,62 Z" fill="#ef2318"/>
+    <path d="M 29,16 L 35,27 M 18,26 L 32,35 M 17,44 L 30,50" stroke="#050403" stroke-width="1.8" stroke-linecap="round"/>
+    <text x="32" y="60" fill="#ef2318" font-size="29" class="nerv-f" transform="scale(1.06,1)">NERV</text>
+    <path d="M 6,67 Q 58,78 112,64" fill="none" stroke="#ef2318" stroke-width="1.8"/>
+    <text x="59" y="80" text-anchor="middle" fill="#ef2318" font-size="6.2" class="t" opacity="0.9">SEELE · MAGI-01</text>
   </g>
 
-  <!-- Center slogan -->
-  <text x="480" y="42" text-anchor="middle" fill="#ff8c14" font-size="20" class="h">GOD'S IN HIS HEAVEN. ALL'S RIGHT WITH THE WORLD.</text>
-  <text x="480" y="66" text-anchor="middle" fill="#ff8c14" opacity="0.72" font-size="11" class="t">SPECIAL AGENCY NERV // MAGI-01 · MELCHIOR · BALTHASAR · CASPER // ALL SYSTEMS NOMINAL</text>
-
-  <!-- Right status blocks -->
-  <g transform="translate(866,24)">
-    <rect width="70" height="16" fill="#040d08" stroke="#5ef2a0" stroke-width="1"/>
-    <text x="35" y="11" text-anchor="middle" fill="#5ef2a0" font-size="9" class="t">ONLINE</text>
-    <rect y="22" width="70" height="16" fill="#140804" stroke="#ef2318" stroke-width="1"/>
-    <text x="35" y="33" text-anchor="middle" fill="#ef2318" font-size="9" class="t">PATTERN</text>
+  <!-- Center NERV Motto & Telemetry -->
+  <g transform="translate(480,0)">
+    <text x="0" y="46" text-anchor="middle" fill="#ff8c14" font-size="23" class="h">GOD'S IN HIS HEAVEN. ALL'S RIGHT WITH THE WORLD.</text>
+    <line x1="-250" y1="58" x2="250" y2="58" stroke="#ff8c14" stroke-opacity="0.3" stroke-width="1"/>
+    <text x="0" y="77" text-anchor="middle" fill="#ff8c14" opacity="0.82" font-size="11" class="t">SPECIAL AGENCY NERV // MELCHIOR · BALTHASAR · CASPER // ALL SYSTEMS NOMINAL</text>
+    <text x="0" y="95" text-anchor="middle" fill="#5ef2a0" opacity="0.75" font-size="9.5" class="t">TOKYO-3 // CENTRAL DOGMA // TERMINAL DOGMA CLEARANCE LEVEL-A</text>
   </g>
 
-  <rect width="960" height="96" fill="url(#scanF)" pointer-events="none"/>
+  <!-- Right MAGI Quorum Matrix -->
+  <g transform="translate(812,20)">
+    <rect width="128" height="76" fill="#090705" stroke="#ff8c14" stroke-opacity="0.45" stroke-width="1"/>
+    <text x="10" y="17" fill="#ff8c14" font-size="9" class="t">MAGI QUORUM</text>
+    <line x1="8" y1="22" x2="120" y2="22" stroke="#ff8c14" stroke-opacity="0.3"/>
+
+    <circle cx="16" cy="34" r="3" fill="#ff8c14" class="bf1"/>
+    <text x="26" y="37" fill="#ff8c14" font-size="9" class="t">M-01 // OK</text>
+
+    <circle cx="16" cy="49" r="3" fill="#5ef2a0" class="bf2"/>
+    <text x="26" y="52" fill="#5ef2a0" font-size="9" class="t">B-02 // OK</text>
+
+    <circle cx="16" cy="64" r="3" fill="#38bdf8" class="bf3"/>
+    <text x="26" y="67" fill="#38bdf8" font-size="9" class="t">C-03 // OK</text>
+  </g>
+
+  <rect width="960" height="116" fill="url(#scanF)" pointer-events="none"/>
 </svg>

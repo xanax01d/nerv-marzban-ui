@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 92" width="100%" height="92">
+  <defs>
+    <pattern id="scT" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="2" fill="#000000" opacity="0.3"/>
+    </pattern>
+    <style>
+      .m { font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-weight: 700; letter-spacing: 0.12em; }
+      .h { font-family: 'Arial Narrow', 'Impact', sans-serif; font-weight: 900; letter-spacing: 0.08em; }
+    </style>
+  </defs>
+  <rect width="960" height="92" fill="#050403"/>
+
+  <!-- Theme 1: ORIGINAL -->
+  <g transform="translate(0,4)">
+    <polygon points="0,0 298,0 310,12 310,84 0,84" fill="#0c0704" stroke="#ff8c14" stroke-width="1.2"/>
+    <rect x="0" y="0" width="310" height="18" fill="#1b0e04"/>
+    <text x="12" y="13" fill="#ff8c14" font-size="10" class="m">THEME 01 // ORIGINAL</text>
+    <text x="296" y="13" text-anchor="end" fill="#ef2318" font-size="9" class="m">DEFAULT</text>
+    <text x="14" y="46" fill="#ff8c14" font-size="22" class="h">NERV AMBER · CRT</text>
+    <text x="14" y="68" fill="#ef2318" font-size="10" class="m">#FF8C14 / #EF2318 / #050403</text>
+    <rect x="242" y="34" width="14" height="14" fill="#ff8c14"/>
+    <rect x="262" y="34" width="14" height="14" fill="#ef2318"/>
+    <rect x="282" y="34" width="14" height="14" fill="#5ef2a0"/>
+  </g>
+
+  <!-- Theme 2: MODERN -->
+  <g transform="translate(325,4)">
+    <polygon points="0,0 298,0 310,12 310,84 0,84" fill="#090712" stroke="#a855f7" stroke-width="1.2"/>
+    <rect x="0" y="0" width="310" height="18" fill="#170d26"/>
+    <text x="12" y="13" fill="#c084fc" font-size="10" class="m">THEME 02 // MODERN</text>
+    <text x="296" y="13" text-anchor="end" fill="#4ade80" font-size="9" class="m">UNIT-01</text>
+    <text x="14" y="46" fill="#e9d5ff" font-size="22" class="h">EVA-01 BERSERK</text>
+    <text x="14" y="68" fill="#4ade80" font-size="10" class="m">#A855F7 / #4ADE80 / #38BDF8</text>
+    <rect x="242" y="34" width="14" height="14" fill="#a855f7"/>
+    <rect x="262" y="34" width="14" height="14" fill="#4ade80"/>
+    <rect x="282" y="34" width="14" height="14" fill="#38bdf8"/>
+  </g>
+
+  <!-- Theme 3: MONO -->
+  <g transform="translate(650,4)">
+    <polygon points="0,0 298,0 310,12 310,84 0,84" fill="#070809" stroke="#d4d4d8" stroke-width="1.2"/>
+    <rect x="0" y="0" width="310" height="18" fill="#141417"/>
+    <text x="12" y="13" fill="#e4e4e7" font-size="10" class="m">THEME 03 // MONO</text>
+    <text x="296" y="13" text-anchor="end" fill="#a1a1aa" font-size="9" class="m">STEALTH</text>
+    <text x="14" y="46" fill="#f4f4f5" font-size="22" class="h">TACTICAL MONO</text>
+    <text x="14" y="68" fill="#a1a1aa" font-size="10" class="m">#F4F4F5 / #A1A1AA / #070809</text>
+    <rect x="242" y="34" width="14" height="14" fill="#f4f4f5"/>
+    <rect x="262" y="34" width="14" height="14" fill="#a1a1aa"/>
+    <rect x="282" y="34" width="14" height="14" fill="#3f3f46"/>
+  </g>
+
+  <rect width="960" height="92" fill="url(#scT)" pointer-events="none"/>
+</svg>

@@ -11,7 +11,7 @@
 
 <p align="center"><img src="assets/nerv-divider.svg" width="100%" alt="divider"></p>
 
-## `01` // VISUAL TELEMETRY (`PREVIEW`)
+<p align="center"><img src="assets/nerv-sec-01.svg" alt="01 // VISUAL TELEMETRY" width="100%"></p>
 
 ### `SUBSCRIPTION TERMINAL` — `subscription/index.html`
 
@@ -35,9 +35,11 @@
 
 <p align="center"><img src="assets/nerv-divider.svg" width="100%" alt="divider"></p>
 
-## `02` // SYSTEM MODULES (`FEATURES`)
+<p align="center"><img src="assets/nerv-sec-02.svg" alt="02 // SYSTEM MODULES" width="100%"></p>
 
 <p align="center"><img src="assets/nerv-magi-consensus.svg" alt="MAGI Triad Consensus and Phase Harmonics" width="100%"></p>
+
+<p align="center"><img src="assets/nerv-themes.svg" alt="ORIGINAL / MODERN / MONO Themes" width="100%"></p>
 
 | MODULE | CODE | TELEMETRY & BEHAVIOR |
 | :--- | :--- | :--- |
@@ -54,7 +56,7 @@
 
 <p align="center"><img src="assets/nerv-divider.svg" width="100%" alt="divider"></p>
 
-## `03` // UMBILICAL DEPLOYMENT (`QUICK INSTALL`)
+<p align="center"><img src="assets/nerv-sec-03.svg" alt="03 // UMBILICAL DEPLOYMENT" width="100%"></p>
 
 ### A. Marzban Subscription Terminal
 ```bash
@@ -82,7 +84,7 @@ curl -sL https://raw.githubusercontent.com/xanax01d/nerv-marzban-ui/main/decoy/i
 
 <p align="center"><img src="assets/nerv-divider.svg" width="100%" alt="divider"></p>
 
-## `04` // ARCHITECTURE & FILE MAP
+<p align="center"><img src="assets/nerv-sec-04.svg" alt="04 // ARCHITECTURE &amp; FILE MAP" width="100%"></p>
 
 <p align="center"><img src="assets/nerv-architecture.svg" alt="NERV Umbilical Routing Architecture" width="100%"></p>
 
@@ -93,9 +95,11 @@ nerv-marzban-ui/
 ├── decoy/
 │   └── index.html              # EMERGENCY hex overlay + A.T. Field relay decoy
 ├── assets/
-│   ├── nerv-banner.svg         # Header SVG banner
+│   ├── nerv-banner.svg         # Hero SVG banner (NERV emblem + 7-seg clock)
 │   ├── nerv-status-bar.svg     # Tactical status badges SVG
 │   ├── nerv-magi-consensus.svg # Triad consensus & phase harmonics SVG
+│   ├── nerv-themes.svg         # Theme matrix (ORIGINAL / MODERN / MONO)
+│   ├── nerv-sec-01..05.svg     # Section header SVGs
 │   ├── nerv-architecture.svg   # Umbilical routing diagram SVG
 │   ├── nerv-divider.svg        # Hazard stripe divider
 │   ├── nerv-footer.svg         # NERV / MAGI terminal footer SVG
@@ -106,7 +110,7 @@ nerv-marzban-ui/
 
 <p align="center"><img src="assets/nerv-divider.svg" width="100%" alt="divider"></p>
 
-## `05` // REFERENCES & LICENSE
+<p align="center"><img src="assets/nerv-sec-05.svg" alt="05 // REFERENCES &amp; LICENSE" width="100%"></p>
 
 - **UI Inspiration & Design System:** [EVA-UI](https://www.ff.bio/ui/evangelion) by Soham Waychal (`ff.bio`)
 - **VPN Panel:** [Gozargah/Marzban](https://github.com/Gozargah/Marzban)

@@ -1,67 +1,119 @@
-<svg viewBox="0 0 960 200" xmlns="http://www.w3.org/2000/svg">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 230" width="100%" height="230">
   <defs>
-    <pattern id="hazard" width="20" height="20" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
-      <rect width="10" height="20" fill="#d97706"/>
-      <rect x="10" width="10" height="20" fill="#070707"/>
+    <pattern id="hazB" width="20" height="20" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="10" height="20" fill="#ff8c14" opacity="0.88"/>
+      <rect x="10" width="10" height="20" fill="#050403"/>
     </pattern>
-    <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse">
-      <rect width="4" height="2" fill="rgba(0,0,0,0.32)"/>
+    <pattern id="gridB" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#ff8c14" stroke-opacity="0.06" stroke-width="1"/>
     </pattern>
+    <pattern id="scanB" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="2" fill="#000000" opacity="0.34"/>
+    </pattern>
+    <pattern id="hexB" width="36" height="31.18" patternUnits="userSpaceOnUse">
+      <polygon points="18,1 35,10 35,21.18 18,30.18 1,21.18 1,10" fill="none" stroke="#ef2318" stroke-opacity="0.14" stroke-width="1"/>
+    </pattern>
+    <filter id="glowRed" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="2.5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="glowAmber" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="2" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <style>
+      .t { font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-weight: 700; letter-spacing: 0.14em; }
+      .h { font-family: 'Arial Narrow', 'Impact', sans-serif; font-weight: 900; letter-spacing: 0.06em; }
+      .nerv-font { font-family: 'Times New Roman', Georgia, serif; font-weight: 900; letter-spacing: -0.04em; }
+      @keyframes blinkSlow { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0.25; } }
+      @keyframes sweep { 0% { transform: translateX(-280px); opacity: 0; } 20% { opacity: 0.35; } 80% { opacity: 0.35; } 100% { transform: translateX(300px); opacity: 0; } }
+      .b1 { animation: blinkSlow 1.4s infinite; }
+      .b2 { animation: blinkSlow 2.1s infinite 0.4s; }
+      .sw { animation: sweep 3.6s linear infinite; }
+    </style>
+    <clipPath id="panelClip">
+      <rect x="612" y="24" width="324" height="182"/>
+    </clipPath>
   </defs>
 
-  <rect width="960" height="200" fill="#040302"/>
-  <rect x="2" y="2" width="956" height="196" fill="none" stroke="#ff8c14" stroke-width="2"/>
+  <!-- Base background -->
+  <rect width="960" height="230" fill="#050403"/>
+  <rect width="960" height="230" fill="url(#gridB)"/>
+  <rect x="0" y="0" width="960" height="8" fill="url(#hazB)"/>
+  <rect x="0" y="222" width="960" height="8" fill="url(#hazB)"/>
+  <rect x="1" y="8" width="958" height="214" fill="none" stroke="#ff8c14" stroke-opacity="0.45" stroke-width="1.2"/>
 
-  <!-- Top & bottom hazard bars -->
-  <rect x="2" y="2" width="956" height="12" fill="url(#hazard)"/>
-  <line x1="2" y1="14" x2="958" y2="14" stroke="#ff8c14" stroke-width="1.5"/>
-  <rect x="2" y="186" width="956" height="12" fill="url(#hazard)"/>
-  <line x1="2" y1="186" x2="958" y2="186" stroke="#ff8c14" stroke-width="1.5"/>
-
-  <!-- Left NERV Title Block -->
-  <text x="34" y="54" fill="#ff321e" font-family="serif" font-weight="900" font-size="22" letter-spacing="3">特務機関 // 絶対領域</text>
-  <text x="34" y="108" fill="#ff9d4c" font-family="Impact, 'Arial Narrow', sans-serif" font-weight="700" font-size="54" letter-spacing="2">NERV MARZBAN UI</text>
-  <text x="36" y="136" fill="#fed7aa" font-family="monospace" font-size="13.5" letter-spacing="1.5">EVA-INSPIRED SUBSCRIPTION TERMINAL &amp; EMERGENCY DECOY RELAY</text>
-
-  <!-- Status Pills -->
-  <rect x="36" y="150" width="132" height="22" fill="rgba(94,242,160,0.08)" stroke="#5ef2a0" stroke-width="1.2"/>
-  <text x="102" y="165" text-anchor="middle" fill="#5ef2a0" font-family="monospace" font-weight="700" font-size="11.5">ACTIVE // NOMINAL</text>
-
-  <rect x="178" y="150" width="124" height="22" fill="rgba(56,189,248,0.08)" stroke="#38bdf8" stroke-width="1.2"/>
-  <text x="240" y="165" text-anchor="middle" fill="#38bdf8" font-family="monospace" font-weight="700" font-size="11.5">PATTERN: BLUE</text>
-
-  <rect x="312" y="150" width="126" height="22" fill="rgba(239,35,24,0.12)" stroke="#ef2318" stroke-width="1.2"/>
-  <text x="375" y="165" text-anchor="middle" fill="#ff4d3b" font-family="monospace" font-weight="700" font-size="11.5">SYNCHRO 400%</text>
-
-  <!-- Right MAGI Mini Triad -->
-  <g transform="translate(650, 28)">
-    <rect x="0" y="0" width="280" height="144" fill="#070504" stroke="rgba(255,140,20,0.45)" stroke-width="1"/>
-    <text x="12" y="19" fill="#ff9d4c" font-family="monospace" font-weight="700" font-size="11" letter-spacing="1">TRIAD CONSENSUS // 三層決議</text>
-    <line x1="0" y1="26" x2="280" y2="26" stroke="rgba(255,140,20,0.35)" stroke-width="1"/>
-
-    <!-- Bus channels connecting nodes to TRIAD -->
-    <path d="M140,72 L140,86" stroke="#ff8c14" stroke-width="9"/>
-    <path d="M140,72 L140,86" stroke="#5a2605" stroke-width="6.5"/>
-    <path d="M98,112 L126,94" stroke="#ff8c14" stroke-width="9"/>
-    <path d="M98,112 L126,94" stroke="#5a2605" stroke-width="6.5"/>
-    <path d="M182,112 L154,94" stroke="#ff8c14" stroke-width="9"/>
-    <path d="M182,112 L154,94" stroke="#5a2605" stroke-width="6.5"/>
-    <rect x="137" y="75" width="6" height="6" fill="#5ef2a0"/>
-    <rect x="108" y="100" width="6" height="6" fill="#5ef2a0"/>
-    <rect x="166" y="100" width="6" height="6" fill="#5ef2a0"/>
-
-    <polygon points="95,36 185,36 185,62 172,74 108,74 95,62" fill="#f3b229" stroke="#ff8c14" stroke-width="1.5"/>
-    <text x="140" y="58" text-anchor="middle" fill="#120b02" font-family="sans-serif" font-weight="800" font-size="11">MELCHIOR·1</text>
-
-    <polygon points="22,94 94,94 108,108 108,134 22,134" fill="#63ebac" stroke="#ff8c14" stroke-width="1.5"/>
-    <text x="64" y="118" text-anchor="middle" fill="#041c12" font-family="sans-serif" font-weight="800" font-size="10">BALTHASAR·2</text>
-
-    <polygon points="186,94 258,94 258,134 172,134 172,108" fill="#63ebac" stroke="#f5f5f5" stroke-width="1.8"/>
-    <text x="216" y="118" text-anchor="middle" fill="#041c12" font-family="sans-serif" font-weight="800" font-size="10">CASPER·3</text>
-
-    <rect x="115" y="82" width="50" height="18" fill="#040302" stroke="#ff8c14" stroke-width="1.2"/>
-    <text x="140" y="95" text-anchor="middle" fill="#ff9d4c" font-family="serif" font-weight="800" font-size="10">TRIAD</text>
+  <!-- Left NERV Emblem (Half Fig Leaf + NERV wordmark) -->
+  <g transform="translate(24,36)" filter="url(#glowRed)">
+    <!-- Half fig leaf silhouette -->
+    <path d="M 10,82 C 8,66 16,58 24,55 C 14,44 15,28 28,22 C 26,12 36,4 48,8 C 52,2 64,4 66,14 C 54,22 46,34 45,50 L 36,44 L 44,58 C 44,68 48,76 54,82 Z" fill="#ef2318"/>
+    <!-- Leaf cut veins -->
+    <path d="M 38,22 L 46,36 M 24,34 L 42,46 M 22,58 L 40,66" stroke="#050403" stroke-width="2.2" stroke-linecap="round"/>
+    <!-- NERV Bold Serif Typography -->
+    <text x="42" y="79" fill="#ef2318" font-size="38" class="nerv-font" transform="scale(1.06,1)">NERV</text>
+    <!-- Bottom arc & diagonal slash -->
+    <path d="M 8,88 Q 76,102 146,84" fill="none" stroke="#ef2318" stroke-width="2.2"/>
+    <line x1="8" y1="88" x2="146" y2="88" stroke="#ef2318" stroke-width="0.9" stroke-opacity="0.5"/>
+    <text x="77" y="106" text-anchor="middle" fill="#ef2318" font-size="7.2" class="t" opacity="0.9">SPECIAL AGENCY</text>
   </g>
 
-  <rect width="960" height="200" fill="url(#scan)"/>
+  <!-- Center Hero Title -->
+  <g transform="translate(194,36)">
+    <text x="0" y="18" fill="#ef2318" font-size="15" class="t" filter="url(#glowRed)">特務機関 // 絶対領域 // MAGI-01 INTERFACE</text>
+    <text x="0" y="78" fill="#ff8c14" font-size="60" class="h" filter="url(#glowAmber)">NERV MARZBAN UI</text>
+    <text x="0" y="104" fill="#ff8c14" opacity="0.86" font-size="13.5" class="t">EVANGELION SUBSCRIPTION TERMINAL &amp; A.T. FIELD DECOY RELAY</text>
+
+    <!-- Status Pills -->
+    <g transform="translate(0,124)">
+      <rect width="142" height="26" fill="#04120a" stroke="#5ef2a0" stroke-width="1.2"/>
+      <circle cx="14" cy="13" r="3" fill="#5ef2a0" class="b1"/>
+      <text x="78" y="17" text-anchor="middle" fill="#5ef2a0" font-size="10.5" class="t">ACTIVE // NOMINAL</text>
+
+      <rect x="152" width="132" height="26" fill="#040d14" stroke="#38bdf8" stroke-width="1.2"/>
+      <text x="218" y="17" text-anchor="middle" fill="#38bdf8" font-size="10.5" class="t">PATTERN: BLUE</text>
+
+      <rect x="294" width="112" height="26" fill="#160404" stroke="#ef2318" stroke-width="1.2"/>
+      <circle cx="307" cy="13" r="3" fill="#ef2318" class="b2"/>
+      <text x="355" y="17" text-anchor="middle" fill="#ef2318" font-size="10.5" class="t">SYNC 400%</text>
+    </g>
+  </g>
+
+  <!-- Right Panel: ACTIVE TIME REMAINING + A.T. FIELD RADAR -->
+  <g>
+    <rect x="612" y="24" width="324" height="182" fill="#090504" stroke="#ef2318" stroke-width="1.4"/>
+    <rect x="612" y="24" width="324" height="182" fill="url(#hexB)" clip-path="url(#panelClip)"/>
+    <!-- Sweep beam -->
+    <rect x="612" y="24" width="70" height="182" fill="#ef2318" opacity="0.08" clip-path="url(#panelClip)" class="sw"/>
+
+    <!-- Header bar -->
+    <rect x="612" y="24" width="324" height="24" fill="#1b0504"/>
+    <line x1="612" y1="48" x2="936" y2="48" stroke="#ef2318" stroke-width="1"/>
+    <text x="624" y="40" fill="#ef2318" font-size="11" class="t">活動限界まで // LIMIT</text>
+    <rect x="854" y="29" width="72" height="14" fill="#ef2318"/>
+    <text x="890" y="39" text-anchor="middle" fill="#050403" font-size="9" class="t">INTERNAL</text>
+
+    <!-- 7-Segment style digital readout -->
+    <text x="774" y="114" text-anchor="middle" fill="#ef2318" font-size="58" class="h" filter="url(#glowRed)" transform="skewX(-8) translate(16,0)">23:59:48:17</text>
+
+    <!-- Power mode bars -->
+    <g transform="translate(626,134)">
+      <rect width="54" height="18" fill="#0d0705" stroke="#ff8c14" stroke-opacity="0.35"/>
+      <text x="27" y="12" text-anchor="middle" fill="#ff8c14" opacity="0.45" font-size="8.5" class="t">STOP</text>
+      <rect x="60" width="54" height="18" fill="#0d0705" stroke="#ff8c14" stroke-opacity="0.35"/>
+      <text x="87" y="12" text-anchor="middle" fill="#ff8c14" opacity="0.45" font-size="8.5" class="t">SLOW</text>
+      <rect x="120" width="56" height="18" fill="#0d0705" stroke="#ff8c14" stroke-opacity="0.35"/>
+      <text x="148" y="12" text-anchor="middle" fill="#ff8c14" opacity="0.45" font-size="8.5" class="t">NORMAL</text>
+      <rect x="182" width="56" height="18" fill="#2a0a04" stroke="#ff8c14" stroke-width="1.2"/>
+      <text x="210" y="12" text-anchor="middle" fill="#ff8c14" font-size="8.5" class="t">RACING</text>
+      <rect x="244" width="52" height="18" fill="#280404" stroke="#ef2318" stroke-width="1.2"/>
+      <text x="270" y="12" text-anchor="middle" fill="#ef2318" font-size="8.5" class="t">DANGER</text>
+    </g>
+
+    <!-- Bottom telemetry strip inside clock -->
+    <line x1="626" y1="164" x2="922" y2="164" stroke="#ef2318" stroke-opacity="0.35"/>
+    <text x="626" y="182" fill="#ff8c14" opacity="0.8" font-size="9.5" class="t">主電源供給システム</text>
+    <text x="922" y="182" text-anchor="end" fill="#5ef2a0" font-size="9.5" class="t">EXTERNAL // A.T. FIELD ON</text>
+  </g>
+
+  <rect width="960" height="230" fill="url(#scanB)" pointer-events="none"/>
 </svg>
