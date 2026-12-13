@@ -15,8 +15,13 @@
 
 ## Preview
 
+| Desktop (`1440×900`) | Mobile |
+| :---: | :---: |
+| <img src="assets/desktop-preview.png" alt="Desktop Subscription Preview" width="600"> | <img src="assets/mobile-preview.png" alt="Mobile Subscription Preview" width="220"> |
+
+### Decoy Page (`EMERGENCY` Overlay)
 <p align="center">
-  <img src="assets/mobile-preview.png" alt="NERV Marzban Subscription Preview" width="380">
+  <img src="assets/decoy-preview.png" alt="EMERGENCY Decoy Preview" width="760">
 </p>
 
 ---
