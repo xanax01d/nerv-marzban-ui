@@ -13,13 +13,13 @@
       .t { font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-weight: 700; letter-spacing: 0.1em; }
       .h { font-family: 'Arial Narrow', 'Impact', sans-serif; font-weight: 700; letter-spacing: 0.06em; }
       @keyframes waveScroll { 0% { transform: translateX(0px); } 100% { transform: translateX(-327.74px); } }
-      @keyframes pktTop { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(18px); } }
-      @keyframes pktLeft { 0%, 100% { transform: translate(0px, 0px); } 50% { transform: translate(34px, -11px); } }
-      @keyframes pktRight { 0%, 100% { transform: translate(0px, 0px); } 50% { transform: translate(-34px, -11px); } }
+      @keyframes pktTop { 0% { transform: translateY(0px); opacity: 0; } 12% { opacity: 1; } 82% { opacity: 1; } 100% { transform: translateY(34px); opacity: 0; } }
+      @keyframes pktLeft { 0% { transform: translate(0px, 0px); opacity: 0; } 12% { opacity: 1; } 82% { opacity: 1; } 100% { transform: translate(76px, -25px); opacity: 0; } }
+      @keyframes pktRight { 0% { transform: translate(0px, 0px); opacity: 0; } 12% { opacity: 1; } 82% { opacity: 1; } 100% { transform: translate(-76px, -25px); opacity: 0; } }
       .wscroll { animation: waveScroll 4.5s linear infinite; }
-      .pt { animation: pktTop 1.5s ease-in-out infinite; }
-      .pl { animation: pktLeft 1.5s ease-in-out infinite 0.3s; }
-      .pr { animation: pktRight 1.5s ease-in-out infinite 0.6s; }
+      .pt { animation: pktTop 1.3s linear infinite; }
+      .pl { animation: pktLeft 1.3s linear infinite 0.35s; }
+      .pr { animation: pktRight 1.3s linear infinite 0.7s; }
     </style>
   </defs>
 
@@ -44,10 +44,10 @@
     <path d="M520,205 L410,168" stroke="#ff8c14" stroke-width="18"/>
     <path d="M520,205 L410,168" stroke="#5a2605" stroke-width="14"/>
 
-    <!-- Data packets -->
-    <rect x="374" y="114" width="12" height="12" fill="#5ef2a0" class="pt"/>
-    <rect x="274" y="186" width="12" height="12" fill="#5ef2a0" class="pl"/>
-    <rect x="474" y="186" width="12" height="12" fill="#5ef2a0" class="pr"/>
+    <!-- Data packets traveling from nodes into TRIAD and disappearing -->
+    <rect x="374" y="108" width="12" height="12" fill="#5ef2a0" class="pt"/>
+    <rect x="242" y="196" width="12" height="12" fill="#5ef2a0" class="pl"/>
+    <rect x="506" y="196" width="12" height="12" fill="#5ef2a0" class="pr"/>
 
     <!-- MELCHIOR-1 -->
     <polygon points="255,8 505,8 505,82 475,112 285,112 255,82" fill="#f3b229" stroke="#ff8c14" stroke-width="3"/>

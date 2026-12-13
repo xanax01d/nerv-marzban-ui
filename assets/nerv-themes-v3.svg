@@ -10,12 +10,13 @@
   </defs>
   <rect width="960" height="92" fill="#050403"/>
 
-  <!-- Theme 1: ORIGINAL (from :root in subscription/index.html) -->
+  <!-- Theme 1: ORIGINAL -->
   <g transform="translate(0,4)">
-    <polygon points="0,0 298,0 310,12 310,84 0,84" fill="#050403" stroke="#ff8c14" stroke-width="1.2"/>
-    <rect x="0" y="0" width="310" height="18" fill="#1b0e04"/>
+    <polygon points="0,0 298,0 310,12 310,84 0,84" fill="#050403"/>
+    <polygon points="0,0 298,0 310,12 310,18 0,18" fill="#1b0e04"/>
+    <polygon points="0,0 298,0 310,12 310,84 0,84" fill="none" stroke="#ff8c14" stroke-width="1.2"/>
     <text x="12" y="13" fill="#ff9d4c" font-size="10" class="m">THEME 01 // ORIGINAL</text>
-    <text x="296" y="13" text-anchor="end" fill="#ff321e" font-size="9" class="m">CRT ON</text>
+    <text x="292" y="13" text-anchor="end" fill="#ff321e" font-size="9" class="m">CRT ON</text>
     <text x="14" y="46" fill="#ff9d4c" font-size="22" class="h">NERV AMBER · CRT</text>
     <text x="14" y="68" fill="#ffd9b3" opacity="0.88" font-size="10" class="m">#FF9D4C / #FF321E / #5EF2A0</text>
     <rect x="242" y="34" width="14" height="14" fill="#ff9d4c"/>
@@ -23,10 +24,11 @@
     <rect x="282" y="34" width="14" height="14" fill="#5ef2a0"/>
   </g>
 
-  <!-- Theme 2: MODERN (from body.theme-modern in subscription/index.html) -->
+  <!-- Theme 2: MODERN -->
   <g transform="translate(325,4)">
-    <rect x="0" y="0" width="310" height="84" rx="6" ry="6" fill="#141416" stroke="#27272a" stroke-width="1.2"/>
+    <rect x="0" y="0" width="310" height="84" rx="6" ry="6" fill="#141416"/>
     <path d="M 0,6 Q 0,0 6,0 L 304,0 Q 310,0 310,6 L 310,18 L 0,18 Z" fill="#1c1c20"/>
+    <rect x="0" y="0" width="310" height="84" rx="6" ry="6" fill="none" stroke="#27272a" stroke-width="1.2"/>
     <text x="12" y="13" fill="#e4b860" font-size="10" class="m">THEME 02 // MODERN</text>
     <text x="296" y="13" text-anchor="end" fill="#a1a1aa" font-size="9" class="m">FX OFF</text>
     <text x="14" y="46" fill="#f4f4f5" font-size="22" class="h">DARK ZINC · GOLD</text>
@@ -36,12 +38,13 @@
     <rect x="282" y="34" width="14" height="14" fill="#f4f4f5"/>
   </g>
 
-  <!-- Theme 3: MONO (from body.theme-mono in subscription/index.html) -->
+  <!-- Theme 3: MONO -->
   <g transform="translate(650,4)">
-    <polygon points="0,0 298,0 310,12 310,84 0,84" fill="#0a0a0a" stroke="#a3a3a3" stroke-width="1.2"/>
-    <rect x="0" y="0" width="310" height="18" fill="#171717"/>
+    <polygon points="0,0 298,0 310,12 310,84 0,84" fill="#0a0a0a"/>
+    <polygon points="0,0 298,0 310,12 310,18 0,18" fill="#171717"/>
+    <polygon points="0,0 298,0 310,12 310,84 0,84" fill="none" stroke="#a3a3a3" stroke-width="1.2"/>
     <text x="12" y="13" fill="#e5e5e5" font-size="10" class="m">THEME 03 // MONO</text>
-    <text x="296" y="13" text-anchor="end" fill="#ffffff" font-size="9" class="m">GRAYSCALE</text>
+    <text x="292" y="13" text-anchor="end" fill="#ffffff" font-size="9" class="m">GRAYSCALE</text>
     <text x="14" y="46" fill="#fafafa" font-size="22" class="h">TACTICAL MONO</text>
     <text x="14" y="68" fill="#d4d4d4" font-size="10" class="m">#0A0A0A / #E5E5E5 / #FFFFFF</text>
     <rect x="242" y="34" width="14" height="14" fill="#fafafa"/>

@@ -37,9 +37,9 @@
 
 <p align="center"><img src="assets/nerv-sec-02.svg" alt="02 // SYSTEM MODULES" width="100%"></p>
 
-<p align="center"><img src="assets/nerv-magi-v2.svg" alt="MAGI Triad Consensus and Phase Harmonics" width="100%"></p>
+<p align="center"><img src="assets/nerv-magi-v3.svg" alt="MAGI Triad Consensus and Phase Harmonics" width="100%"></p>
 
-<p align="center"><img src="assets/nerv-themes-v2.svg" alt="ORIGINAL / MODERN / MONO Themes" width="100%"></p>
+<p align="center"><img src="assets/nerv-themes-v3.svg" alt="ORIGINAL / MODERN / MONO Themes" width="100%"></p>
 
 | MODULE | CODE | TELEMETRY & BEHAVIOR |
 | :--- | :--- | :--- |
