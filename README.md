@@ -37,7 +37,7 @@
 
 <p align="center"><img src="assets/nerv-magi-v3.svg" alt="MAGI Triad Consensus and Phase Harmonics" width="100%"></p>
 
-<p align="center"><img src="assets/nerv-controls-v1.svg" alt="7-Segment Timer &amp; Alert Presets" width="100%"></p>
+<p align="center"><img src="assets/nerv-controls-v2.svg" alt="7-Segment Timer &amp; Alert Presets" width="100%"></p>
 
 <p align="center"><img src="assets/nerv-themes-v3.svg" alt="ORIGINAL / MODERN / MONO Themes" width="100%"></p>
 
@@ -100,7 +100,7 @@ nerv-marzban-ui/
 │   ├── nerv-hero.svg           # Header SVG banner (NERV + TRIAD)
 │   ├── nerv-status-bar-v2.svg  # Tactical status badges SVG
 │   ├── nerv-magi-v3.svg        # Triad consensus & phase harmonics SVG
-│   ├── nerv-controls-v1.svg    # 7-segment clock & alert presets SVG
+│   ├── nerv-controls-v2.svg    # 7-segment clock & alert presets SVG
 │   ├── nerv-themes-v3.svg      # Theme matrix (ORIGINAL / MODERN / MONO)
 │   ├── nerv-deploy-v1.svg      # 3-step umbilical deployment pipeline SVG
 │   ├── nerv-credits-v1.svg     # Credits & MIT clearance cards SVG
