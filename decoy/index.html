@@ -1,0 +1,373 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NERV // FFM-01 — Telemetry Relay</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=Share+Tech+Mono&family=Shippori+Mincho:wght@800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; height: 100%;
+      background: #000;
+      color: #ffd9b3;
+      font-family: "Share Tech Mono", monospace;
+      overflow: hidden;
+    }
+    body::before {
+      content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 99;
+      background: repeating-linear-gradient(to bottom, transparent 0 2px, rgba(0,0,0,0.34) 2px 4px);
+    }
+
+    /* Main Relay Screen (hidden until ACKNOWLEDGE) */
+    canvas#at { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; opacity: 0.72; }
+    .stage {
+      position: relative; z-index: 1;
+      width: 100%; height: 100%;
+      display: flex; align-items: center; justify-content: center;
+      padding: 1.25rem;
+      background: radial-gradient(circle at center, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0.84) 100%);
+    }
+    .panel {
+      width: 100%; max-width: 600px;
+      border: 1.5px solid #ff8c14;
+      background: rgba(5, 4, 3, 0.9);
+      box-shadow: 0 0 36px rgba(255, 140, 20, 0.16);
+    }
+    .head {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 0.4rem 0.85rem;
+      border-bottom: 1px solid rgba(255, 140, 20, 0.35);
+      font-family: "Barlow Condensed", sans-serif;
+      font-weight: 700; font-size: 0.9rem; letter-spacing: 0.08em; color: #ff9d4c;
+      background: rgba(255, 140, 20, 0.06);
+    }
+    .hazard {
+      height: 12px;
+      background-image: repeating-linear-gradient(-45deg, #d97706 0 10px, #070707 10px 20px);
+      background-size: 28.28px 28.28px;
+      border-bottom: 1px solid #ff8c14;
+      animation: hz 1.4s linear infinite;
+    }
+    @keyframes hz { to { background-position: 28.28px 0; } }
+    .body { padding: 1.4rem; }
+    .jp-title {
+      font-family: "Shippori Mincho", serif; font-weight: 800;
+      color: #ff321e; font-size: 1.05rem; letter-spacing: 0.12em;
+      margin-bottom: 0.35rem;
+    }
+    h1 {
+      font-family: "Barlow Condensed", sans-serif; font-weight: 700;
+      font-size: 1.9rem; letter-spacing: 0.05em; color: #ff9d4c;
+      line-height: 1.05; margin-bottom: 0.75rem;
+    }
+    p { font-size: 0.84rem; line-height: 1.6; color: #fed7aa; opacity: 0.88; margin-bottom: 1.25rem; }
+    .grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.65rem;
+      border-top: 1px solid rgba(255, 140, 20, 0.3); padding-top: 1rem;
+    }
+    @media (max-width: 520px) { .grid { grid-template-columns: 1fr; } }
+    .cell { border: 1px solid rgba(255, 140, 20, 0.28); padding: 0.55rem 0.7rem; background: #040302; }
+    .cell span { display: block; font-size: 0.65rem; color: #c26a22; letter-spacing: 0.08em; margin-bottom: 0.2rem; }
+    .cell strong { font-family: "Barlow Condensed", sans-serif; font-size: 1.15rem; color: #5ef2a0; letter-spacing: 0.05em; }
+
+    /* EMERGENCY Overlay Screen */
+    #emg-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: #000;
+      display: flex;
+      flex-direction: column;
+      transition: opacity 0.28s ease;
+    }
+    #emg-screen.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+    canvas#emg-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .emg-footer {
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      z-index: 60;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.8rem;
+      padding: 0.65rem 1.25rem;
+      background: linear-gradient(to top, rgba(0,0,0,0.96) 65%, rgba(0,0,0,0.55));
+      border-top: 1px solid rgba(255, 50, 30, 0.45);
+    }
+    .emg-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.75rem;
+    }
+    .emg-jp {
+      font-family: "Shippori Mincho", serif;
+      font-weight: 800;
+      font-size: 1.35rem;
+      color: #ff5b45;
+      transform: scaleX(0.8);
+      transform-origin: left center;
+    }
+    .emg-title {
+      font-family: "Barlow Condensed", sans-serif;
+      font-weight: 700;
+      font-size: 1.25rem;
+      letter-spacing: 0.08em;
+      color: #ff5b45;
+    }
+    .emg-code {
+      font-size: 0.76rem;
+      color: #fca5a5;
+      letter-spacing: 0.08em;
+    }
+    .emg-msg {
+      font-size: 0.78rem;
+      color: #ffe4e0;
+      opacity: 0.9;
+    }
+    .ack-btn {
+      cursor: pointer;
+      background: #ef2318;
+      border: 1.5px solid #ff4b3e;
+      color: #090202;
+      font-family: "Barlow Condensed", sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.1em;
+      padding: 0.42rem 1.35rem;
+      box-shadow: 0 0 18px rgba(239, 35, 24, 0.55);
+      transition: all 0.15s ease;
+    }
+    .ack-btn:hover {
+      background: #ff3b30;
+      color: #fff;
+      box-shadow: 0 0 28px rgba(239, 35, 24, 0.9);
+    }
+  </style>
+</head>
+<body>
+  <!-- Phase 1: EMERGENCY Hex Grid Overlay -->
+  <div id="emg-screen">
+    <canvas id="emg-canvas"></canvas>
+    <div class="emg-footer">
+      <div class="emg-left">
+        <span class="emg-jp">非常事態</span>
+        <span class="emg-title">EMERGENCY</span>
+        <span class="emg-code">FFM-01 · SECTOR 9</span>
+        <span class="emg-msg">Direct public browsing restricted. Mutual TLS authentication required to proceed.</span>
+      </div>
+      <button class="ack-btn" onclick="dismissEmergency()">ACKNOWLEDGE</button>
+    </div>
+  </div>
+
+  <!-- Phase 2: Existing A.T. Field Relay Panel -->
+  <canvas id="at"></canvas>
+  <div class="stage">
+    <div class="panel">
+      <div class="head">
+        <span>A.T. FIELD MONITOR // FFM-01</span>
+        <span style="color:#5ef2a0;">● ONLINE</span>
+      </div>
+      <div class="hazard"></div>
+      <div class="body">
+        <div class="jp-title">特務機関 // 絶対領域</div>
+        <h1>EDGE TELEMETRY &amp; STREAM RELAY</h1>
+        <p>
+          Automated packet aggregation and real-time latency telemetry node (EU-Central).
+          Public directory indexing is disabled; control endpoints require mutual TLS authentication.
+        </p>
+        <div class="grid">
+          <div class="cell"><span>CLUSTER</span><strong>de-ffm-edge01</strong></div>
+          <div class="cell"><span>TRANSPORT</span><strong style="color:#38bdf8;">TLS 1.3 / H2</strong></div>
+          <div class="cell"><span>UTC CLOCK</span><strong id="clk" style="color:#ff9d4c;">--:--:--</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // --- EMERGENCY Hex Grid (gradual random reveal + pulsing blink) ---
+    const ec = document.getElementById("emg-canvas");
+    const ectx = ec.getContext("2d");
+    let emgCells = [];
+    let emgActive = true;
+    let emgFrame = 0;
+
+    function buildEmgGrid() {
+      ec.width = innerWidth;
+      ec.height = innerHeight;
+      const r = 84;
+      const dx = r * 1.5;
+      const dy = r * Math.sqrt(3);
+      emgCells = [];
+      for (let col = -1; col * dx < ec.width + r * 2; col++) {
+        for (let row = -1; row * dy < ec.height + r * 2; row++) {
+          const cx = col * dx;
+          const cy = row * dy + (Math.abs(col) % 2 === 1 ? dy / 2 : 0);
+          emgCells.push({ cx, cy, r, order: Math.random() });
+        }
+      }
+      emgCells.sort((a, b) => a.order - b.order);
+      emgCells.forEach((cell, i) => {
+        cell.appearAt = Math.floor((i / Math.max(1, emgCells.length)) * 55);
+      });
+    }
+    window.addEventListener("resize", buildEmgGrid);
+    buildEmgGrid();
+
+    function traceEmgHex(cx, cy, r, inset) {
+      ectx.beginPath();
+      for (let i = 0; i < 6; i++) {
+        const a = (Math.PI / 3) * i;
+        const px = cx + (r - inset) * Math.cos(a);
+        const py = cy + (r - inset) * Math.sin(a);
+        i === 0 ? ectx.moveTo(px, py) : ectx.lineTo(px, py);
+      }
+      ectx.closePath();
+    }
+
+    function drawEmgBg(cx, cy, r, isLit) {
+      const inset = isLit ? 2.5 : 4.5;
+      traceEmgHex(cx, cy, r, inset);
+      if (isLit) {
+        ectx.fillStyle = "#ea2b1c";
+        ectx.fill();
+      } else {
+        const rg = ectx.createRadialGradient(cx, cy, 4, cx, cy, r);
+        rg.addColorStop(0, "rgba(75, 10, 6, 0.92)");
+        rg.addColorStop(1, "rgba(18, 2, 1, 0.96)");
+        ectx.fillStyle = rg;
+        ectx.fill();
+      }
+    }
+
+    function drawEmgFg(cx, cy, r, isLit) {
+      ectx.save();
+      const inset = isLit ? 2.5 : 4.5;
+      traceEmgHex(cx, cy, r, inset);
+
+      if (isLit) {
+        ectx.strokeStyle = "#8e1108";
+        ectx.lineWidth = 4.5;
+        ectx.stroke();
+        ectx.shadowBlur = 0;
+      } else {
+        ectx.shadowColor = "rgba(255, 42, 24, 0.95)";
+        ectx.shadowBlur = 18;
+        ectx.strokeStyle = "#ff3520";
+        ectx.lineWidth = 2.4;
+        ectx.stroke();
+      }
+
+      const triColor = isLit ? "#1d0604" : "#ff2b1a";
+      const txtColor = isLit ? "#1d0604" : "#ff3b24";
+
+      ectx.fillStyle = triColor;
+      ectx.beginPath();
+      ectx.moveTo(cx, cy - r * 0.66);
+      ectx.lineTo(cx - r * 0.27, cy - r * 0.19);
+      ectx.lineTo(cx + r * 0.27, cy - r * 0.19);
+      ectx.closePath();
+      ectx.fill();
+
+      ectx.beginPath();
+      ectx.moveTo(cx, cy + r * 0.66);
+      ectx.lineTo(cx - r * 0.27, cy + r * 0.19);
+      ectx.lineTo(cx + r * 0.27, cy + r * 0.19);
+      ectx.closePath();
+      ectx.fill();
+
+      ectx.fillStyle = txtColor;
+      ectx.font = "900 16px 'Arial Black', 'Helvetica Neue', Arial, sans-serif";
+      ectx.textAlign = "center";
+      ectx.textBaseline = "middle";
+      ectx.fillText("EMERGENCY", cx, cy + 1);
+      ectx.restore();
+    }
+
+    function loopEmg() {
+      if (!emgActive) return;
+      ectx.clearRect(0, 0, ec.width, ec.height);
+
+      const allShown = emgFrame > 65;
+      const globalBlink = allShown ? (0.5 + 0.5 * Math.sin((emgFrame - 65) * 0.42)) : 1;
+      const isLit = globalBlink > 0.5;
+
+      // Pass 1: Fills
+      for (const cell of emgCells) {
+        if (emgFrame >= cell.appearAt) {
+          drawEmgBg(cell.cx, cell.cy, cell.r, isLit);
+        }
+      }
+      // Pass 2: Glowing strokes, triangles & text on top (unoccluded)
+      for (const cell of emgCells) {
+        if (emgFrame >= cell.appearAt) {
+          drawEmgFg(cell.cx, cell.cy, cell.r, isLit);
+        }
+      }
+
+      emgFrame++;
+      requestAnimationFrame(loopEmg);
+    }
+    loopEmg();
+
+    function dismissEmergency() {
+      document.getElementById("emg-screen").classList.add("hidden");
+      setTimeout(() => { emgActive = false; }, 350);
+    }
+
+    // --- Main A.T. Field Relay Panel ---
+    const clk = document.getElementById("clk");
+    setInterval(() => { clk.textContent = new Date().toISOString().slice(11, 19); }, 500);
+    clk.textContent = new Date().toISOString().slice(11, 19);
+
+    const c = document.getElementById("at"), ctx = c.getContext("2d");
+    let t = 0;
+    function hex(x, y, r, s, f) {
+      ctx.beginPath();
+      for (let i = 0; i < 6; i++) {
+        const a = (Math.PI / 3) * i + Math.PI / 6;
+        const px = x + r * Math.cos(a), py = y + r * Math.sin(a);
+        i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+      if (f) { ctx.fillStyle = f; ctx.fill(); }
+      ctx.strokeStyle = s; ctx.lineWidth = 1; ctx.stroke();
+    }
+    function loop() {
+      if (c.width !== innerWidth || c.height !== innerHeight) { c.width = innerWidth; c.height = innerHeight; }
+      ctx.clearRect(0, 0, c.width, c.height);
+      const r = 22, dx = r * Math.sqrt(3), dy = r * 1.5;
+      const mx = c.width / 2, my = c.height / 2, maxR = Math.hypot(mx, my);
+      const ring = (t * 2.5) % (maxR + 120);
+      for (let row = -1; row * dy < c.height + r; row++) {
+        for (let col = -1; col * dx < c.width + r; col++) {
+          const cx = col * dx + (row % 2 ? dx / 2 : 0), cy = row * dy;
+          const d = Math.hypot(cx - mx, cy - my);
+          const b = Math.abs(d - ring) < 46 ? 1 - Math.abs(d - ring) / 46 : 0;
+          const ry = cy / Math.max(1, c.height);
+          let s = ry < 0.5 ? `rgba(56,189,248,${(0.18 + 0.5 * b).toFixed(2)})` : `rgba(94,242,160,${(0.18 + 0.5 * b).toFixed(2)})`;
+          let f = b > 0.25 ? `rgba(255,140,20,${(b * 0.12).toFixed(3)})` : null;
+          if (d < 85) { f = `rgba(255,60,20,${((1 - d / 85) * 0.35).toFixed(3)})`; s = "rgba(255,140,20,0.75)"; }
+          hex(cx, cy, r - 1, s, f);
+        }
+      }
+      t++; requestAnimationFrame(loop);
+    }
+    loop();
+  </script>
+</body>
+</html>

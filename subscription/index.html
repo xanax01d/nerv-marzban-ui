@@ -1,0 +1,1463 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NERV // {{ user.username }} — FFM-01</title>
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=League+Gothic&family=Share+Tech+Mono&family=Shippori+Mincho:wght@800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #000000;
+      --panel: #050403;
+      --amber: #ff9d4c;
+      --amber-bright: #ff8c14;
+      --amber-dim: rgba(255, 140, 20, 0.34);
+      --red: #ff321e;
+      --red-soft: #ff6a55;
+      --red-dim: rgba(255, 50, 30, 0.4);
+      --mint: #5ef2a0;
+      --blue: #38bdf8;
+      --text: #ffd9b3;
+      --eva-mincho: "Shippori Mincho", "Hiragino Mincho ProN", serif;
+      --eva-telop: "Barlow Condensed", sans-serif;
+      --eva-display: "League Gothic", sans-serif;
+      --eva-mono: "Share Tech Mono", monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; border-radius: 0; }
+
+    html, body {
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--eva-mono);
+      overflow-x: hidden;
+    }
+
+    /* Authentic NERV CRT Monitor: dark scanlines + RGB aperture grille + curved vignette */
+    body.fx-on::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 998;
+      background:
+        repeating-linear-gradient(
+          to bottom,
+          transparent 0px,
+          transparent 2px,
+          rgba(0, 0, 0, 0.36) 2px,
+          rgba(0, 0, 0, 0.36) 4px
+        ),
+        repeating-linear-gradient(
+          to right,
+          rgba(255, 40, 20, 0.03) 0px,
+          rgba(90, 240, 160, 0.025) 1px,
+          rgba(56, 189, 248, 0.03) 2px,
+          transparent 3px
+        );
+    }
+
+    body.fx-on::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 999;
+      background: radial-gradient(
+        ellipse at center,
+        transparent 58%,
+        rgba(0, 0, 0, 0.35) 85%,
+        rgba(0, 0, 0, 0.68) 100%
+      );
+      animation: crt-flicker 0.14s infinite alternate;
+    }
+
+    @keyframes crt-flicker {
+      0% { opacity: 0.96; }
+      100% { opacity: 1.0; }
+    }
+
+
+    /* Switchable Themes: MODERN & MONO */
+    body.theme-modern {
+      --bg: #0c0c0e;
+      --panel: #141416;
+      --amber: #e4b860;
+      --amber-bright: #52525b;
+      --amber-dim: rgba(161, 161, 170, 0.25);
+      --text: #f4f4f5;
+    }
+    body.theme-modern::before, body.theme-modern::after { display: none; }
+    body.theme-modern .eva-box, body.theme-modern .topbar { border-radius: 6px !important; border-color: #27272a; }
+    body.theme-modern .hazard { opacity: 0.55; }
+
+    body.theme-mono {
+      --bg: #0a0a0a;
+      --panel: #121212;
+      --amber: #e5e5e5;
+      --amber-bright: #a3a3a3;
+      --amber-dim: rgba(255, 255, 255, 0.22);
+      --red: #f5f5f5;
+      --red-soft: #d4d4d4;
+      --red-dim: rgba(255, 255, 255, 0.3);
+      --mint: #ffffff;
+      --blue: #d4d4d4;
+      --text: #fafafa;
+      filter: grayscale(1);
+    }
+
+    body.danger-mode .eva-box { border-color: #ff2a1a !important; }
+    body.danger-mode .topbar { border-color: #ff2a1a !important; box-shadow: 0 0 28px rgba(255, 42, 26, 0.22); }
+    body.anim-paused .hazard,
+    body.anim-paused .pwr-stripes-inner,
+    body.anim-paused .syn-row::before { animation-play-state: paused !important; }
+
+    .theme-switch { display: inline-flex; border: 1px solid var(--amber-dim); }
+    .theme-btn {
+      cursor: pointer;
+      background: transparent;
+      border: none;
+      border-right: 1px solid var(--amber-dim);
+      color: var(--amber);
+      font-family: var(--eva-telop);
+      font-weight: 700;
+      font-size: 0.75rem;
+      padding: 0.25rem 0.55rem;
+      letter-spacing: 0.06em;
+    }
+    .theme-btn:last-child { border-right: none; }
+    .theme-btn.active { background: var(--amber); color: #000; }
+
+
+    /* Alert Mode Bar (STANDBY / PATTERN BLUE / CRITICAL / BERSERK 400% + EMERGENCY) */
+    .alert-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      border: 1px solid var(--amber-bright);
+      background: var(--panel);
+      padding: 0.5rem 0.85rem;
+      margin-bottom: 0.9rem;
+    }
+    .alert-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      border: 1.5px solid var(--amber-bright);
+    }
+    .alert-btn {
+      cursor: pointer;
+      background: #000;
+      border: none;
+      border-right: 1px solid var(--amber-dim);
+      color: var(--amber);
+      font-family: var(--eva-telop);
+      font-weight: 700;
+      font-size: 0.86rem;
+      letter-spacing: 0.06em;
+      padding: 0.32rem 0.85rem;
+      transition: all 0.12s ease;
+    }
+    .alert-btn:last-child { border-right: none; }
+    .alert-btn:hover { background: rgba(255, 140, 20, 0.14); }
+    .alert-btn.active {
+      background: #ef2318;
+      color: #050202;
+    }
+    .alert-btn.active-blue {
+      background: #38bdf8;
+      color: #020812;
+    }
+    .alert-btn.active-standby {
+      background: var(--amber);
+      color: #000;
+    }
+    .emg-btn {
+      cursor: pointer;
+      background: #ef2318;
+      border: 1.5px solid #ef2318;
+      color: #090202;
+      font-family: var(--eva-telop);
+      font-weight: 700;
+      font-size: 0.92rem;
+      letter-spacing: 0.08em;
+      padding: 0.34rem 1.15rem;
+      box-shadow: 0 0 16px rgba(239, 35, 24, 0.45);
+      transition: all 0.12s ease;
+    }
+    .emg-btn:hover { filter: brightness(1.12); box-shadow: 0 0 24px rgba(239, 35, 24, 0.75); }
+    .emg-btn.on {
+      animation: emg-pulse 0.65s infinite alternate;
+      color: #fff;
+    }
+    @keyframes emg-pulse {
+      from { box-shadow: 0 0 12px rgba(239,35,24,0.6); }
+      to { box-shadow: 0 0 32px rgba(239,35,24,1); }
+    }
+    body.pattern-blue .eva-box, body.pattern-blue .topbar, body.pattern-blue .alert-bar { border-color: #38bdf8 !important; }
+    body.berserk-mode .eva-box { border-color: #ff2a1a !important; box-shadow: 0 0 22px rgba(255,42,26,0.22); }
+
+
+    /* Dynamic Clock Color (INTERNAL = Red, EXTERNAL = Yellow/Green gradient) */
+    .eva-box.red-frame { --clk: #ff2a1a; --clk-dim: #240605; }
+    body.pwr-ext .eva-box.red-frame {
+      --clk: #facc15;
+      --clk-dim: #262104;
+      border-image: linear-gradient(90deg, #ff8c14, #eab308, #5ef2a0) 1 !important;
+      box-shadow: inset 0 0 24px rgba(234, 179, 8, 0.08);
+    }
+    body.pwr-ext .clock-top-bar {
+      background: linear-gradient(90deg, #ff8c14, #eab308, #5ef2a0) !important;
+    }
+    body.pwr-ext .pwr-stripes-inner {
+      background: repeating-linear-gradient(-45deg, #eab308 0px, #eab308 7px, #070707 7px, #070707 14px);
+    }
+    body.pwr-ext .tempo-bar {
+      border-image: linear-gradient(90deg, #ff8c14, #eab308, #5ef2a0) 1;
+    }
+    .clk-txt { color: var(--clk) !important; }
+
+    .jp {
+      font-family: var(--eva-mincho);
+      font-weight: 800;
+      display: inline-block;
+      transform: scaleX(0.84);
+      transform-origin: left center;
+    }
+
+    .telop {
+      font-family: var(--eva-telop);
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .wrap {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 1rem 0.9rem 2.5rem;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      border: 1px solid var(--amber-bright);
+      background: var(--panel);
+      padding: 0.65rem 1rem;
+      margin-bottom: 0.9rem;
+      box-shadow: 0 0 18px rgba(255, 140, 20, 0.1);
+    }
+
+    .brand { display: flex; align-items: center; gap: 0.9rem; }
+    .brand-jp {
+      font-family: var(--eva-mincho);
+      font-weight: 800;
+      font-size: 1.45rem;
+      color: var(--amber);
+      transform: scaleX(0.78);
+      text-shadow: 0 0 10px rgba(255, 140, 20, 0.65);
+    }
+    .brand-title {
+      font-family: var(--eva-telop);
+      font-weight: 700;
+      font-size: 1.3rem;
+      letter-spacing: 0.05em;
+      color: var(--amber);
+      line-height: 1;
+    }
+    .brand-sub {
+      font-size: 0.72rem;
+      color: #c26a22;
+      letter-spacing: 0.08em;
+      margin-top: 2px;
+    }
+
+    .topbar-right { display: flex; align-items: center; gap: 0.55rem; }
+    .fx-btn {
+      cursor: pointer;
+      background: transparent;
+      border: 1px solid var(--amber-dim);
+      color: var(--amber);
+      font-family: var(--eva-telop);
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 0.25rem 0.65rem;
+      letter-spacing: 0.08em;
+    }
+    .fx-btn.active {
+      background: var(--amber);
+      color: #000;
+      border-color: var(--amber);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.25rem 0.75rem;
+      font-family: var(--eva-telop);
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      border: 1px solid var(--mint);
+      color: var(--mint);
+      background: rgba(94, 242, 160, 0.08);
+      text-shadow: 0 0 6px rgba(94, 242, 160, 0.5);
+    }
+    .status-dot {
+      width: 7px; height: 7px;
+      background: currentColor;
+      box-shadow: 0 0 8px currentColor;
+      animation: blink 1s step-end infinite;
+    }
+    @keyframes blink { 50% { opacity: 0.2; } }
+    .status-pill.inactive {
+      border-color: var(--red);
+      color: var(--red);
+      background: rgba(255, 50, 30, 0.15);
+    }
+
+    /* Layout */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 0.9rem;
+      margin-bottom: 0.9rem;
+      align-items: stretch;
+    }
+    @media (max-width: 780px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    .eva-box {
+      border: 1px solid var(--amber-bright);
+      background: var(--panel);
+      position: relative;
+    }
+    .eva-box.red-frame {
+      border-color: var(--red);
+      box-shadow: inset 0 0 24px rgba(255, 50, 30, 0.08);
+    }
+
+    .box-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.26rem 0.7rem;
+      border-bottom: 1px solid var(--amber-dim);
+      font-family: var(--eva-telop);
+      font-weight: 700;
+      font-size: 0.8rem;
+      color: var(--amber);
+      letter-spacing: 0.06em;
+      background: rgba(255, 140, 20, 0.05);
+    }
+    .red-frame .box-head {
+      border-bottom-color: var(--red-dim);
+      color: var(--red-soft);
+      background: rgba(255, 50, 30, 0.08);
+    }
+
+    /* Animated Hazard Stripes */
+    .hazard {
+      height: 14px;
+      background-image: repeating-linear-gradient(
+        -55deg,
+        #d97706 0px,
+        #d97706 11px,
+        #070707 11px,
+        #070707 22px
+      );
+      background-size: 26.85px 26.85px;
+      border-top: 1px solid var(--amber-bright);
+      border-bottom: 1px solid var(--amber-bright);
+      animation: hazard-move 1.4s linear infinite;
+      position: relative;
+      z-index: 3;
+    }
+    .hazard.red {
+      background-image: repeating-linear-gradient(
+        -55deg,
+        #dc2626 0px,
+        #dc2626 11px,
+        #070707 11px,
+        #070707 22px
+      );
+      border-color: var(--red);
+    }
+    @keyframes pwr-hazard-slide {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-19.799px); }
+    }
+    .pwr-stripes-wrap {
+      position: relative;
+      height: 100%;
+      overflow: hidden;
+      border-left: 1px solid var(--clk, #ff321e);
+    }
+    .pwr-stripes-inner {
+      position: absolute;
+      inset: 0;
+      width: calc(100% + 48.82px);
+      background: repeating-linear-gradient(-45deg, #dc2626 0px, #dc2626 7px, #070707 7px, #070707 14px);
+      animation: pwr-hazard-slide 0.9s linear infinite;
+    }
+
+    @keyframes hazard-move {
+      0% { background-position: 0 0; }
+      100% { background-position: 26.85px 0; }
+    }
+
+    /* 7-Segment SVG Clock */
+    .clock-body {
+      padding: 0.9rem 1rem 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .seg-svg-wrap {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 0.2rem 0;
+    }
+    .seg-svg-wrap svg {
+      width: 100%;
+      max-width: 100%;
+      width: 100%;
+      height: auto;
+      filter: none;
+    }
+
+    .tempo-bar {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.3rem;
+      border: 1px solid var(--red);
+      padding: 3px;
+      background: rgba(255, 30, 15, 0.05);
+    }
+    .tempo-item {
+      text-align: center;
+      font-family: var(--eva-telop);
+      font-weight: 700;
+      font-size: 0.76rem;
+      letter-spacing: 0.06em;
+      padding: 0.2rem 0;
+      color: #881c16;
+      border: 1px solid rgba(255, 50, 30, 0.25);
+    }
+    .tempo-item.on {
+      color: #ff9e94;
+      border-color: var(--red);
+      background: rgba(255, 50, 30, 0.2);
+      box-shadow: inset 0 -2px 0 var(--red);
+    }
+
+    /* KPI 2x2 */
+    .kpi-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.38rem;
+      padding: 0.42rem;
+    }
+    @media (max-width: 460px) { .kpi-grid { grid-template-columns: 1fr; } }
+    .kpi {
+      border: 1px solid var(--amber-dim);
+      padding: 0.28rem 0.55rem;
+      background: #040302;
+    }
+    .kpi-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--eva-telop);
+      font-weight: 700;
+      font-size: 0.72rem;
+      color: var(--amber);
+      letter-spacing: 0.05em;
+      margin-bottom: 0.16rem;
+    }
+    .kpi-val {
+      font-family: var(--eva-telop);
+      font-size: 1.32rem;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: 0.02em;
+    }
+    .kpi-val.mint { color: var(--mint); text-shadow: 0 0 10px rgba(94, 242, 160, 0.35); }
+    .kpi-val.blue { color: var(--blue); text-shadow: 0 0 10px rgba(56, 189, 248, 0.35); }
+    .kpi-val.amber { color: var(--amber); text-shadow: 0 0 8px rgba(255, 140, 20, 0.35); }
+    .kpi-sub { margin-top: 0.1rem; font-size: 0.62rem; color: #a85a1a; }
+    .tag-blue { border: 1px solid var(--blue); color: var(--blue); padding: 1px 5px; font-size: 0.68rem; }
+
+    /* Phase Harmonics (Crisp Reference Style) */
+    .wave-box { margin-bottom: 0.9rem; }
+    .wave-head-tags {
+      display: flex;
+      gap: 0.4rem;
+      align-items: center;
+    }
+    .eu-tag {
+      border: 2px solid var(--amber-bright);
+      color: var(--amber-bright);
+      font-family: var(--eva-telop);
+      font-weight: 700;
+      font-size: 0.76rem;
+      padding: 1px 7px;
+      border-radius: 6px !important;
+      text-shadow: 0 0 5px rgba(255, 140, 20, 0.5);
+    }
+    .eu-tag.red {
+      border-color: var(--red);
+      color: var(--red);
+      text-shadow: 0 0 5px rgba(255, 50, 30, 0.6);
+      
+    }
+    canvas#wave-canvas {
+      display: block;
+      width: 100%;
+      height: 330px;
+      background: #020202;
+    }
+
+    /* A.T. Field Monitor */
+    .at-field {
+      position: relative;
+      overflow: hidden;
+    }
+    .at-inner-stage {
+      position: relative;
+      min-height: 320px;
+      background: #020202;
+    }
+    canvas#at-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .at-banner-top {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: center;
+      margin-bottom: -10px;
+    }
+    .at-banner-pill {
+      background: #050403;
+      border: 1px solid var(--amber-bright);
+      padding: 0.2rem 1.2rem;
+      color: var(--amber);
+      font-family: var(--eva-mincho);
+      font-weight: 800;
+      font-size: 0.95rem;
+      letter-spacing: 0.12em;
+      text-shadow: 0 0 8px rgba(255, 140, 20, 0.6);
+    }
+
+    .at-content {
+      position: relative;
+      z-index: 1;
+      padding: 1.35rem 1.5rem;
+    }
+
+    .sub-bar { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.1rem; }
+    .sub-input {
+      flex: 1;
+      min-width: 220px;
+      background: rgba(0, 0, 0, 0.9);
+      border: 1px solid var(--amber-bright);
+      color: var(--mint);
+      padding: 0.6rem 0.85rem;
+      font-family: var(--eva-mono);
+      font-size: 0.82rem;
+      outline: none;
+    }
+
+    .eva-btn {
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.55rem 0.95rem;
+      border: 1px solid var(--amber-bright);
+      background: rgba(0, 0, 0, 0.85);
+      color: var(--amber);
+      font-family: var(--eva-telop);
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: all 0.12s ease;
+    }
+    .eva-btn:hover {
+      background: var(--amber);
+      color: #000;
+      box-shadow: 0 0 16px rgba(255, 140, 20, 0.45);
+    }
+    .eva-btn.mint { border-color: var(--mint); color: var(--mint); }
+    .eva-btn.mint:hover { background: var(--mint); color: #000; }
+
+    .apps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      gap: 0.5rem;
+      margin-bottom: 1.15rem;
+    }
+
+    /* Double-lined Inset Frame (rounded-ish 6px like original) */
+    .inset-frame {
+      border: 1.5px solid var(--amber);
+      padding: 3px;
+      background: rgba(0, 0, 0, 0.88);
+      border-radius: 6px !important;
+      box-shadow: 0 0 22px rgba(255, 140, 20, 0.14);
+    }
+    .inset-inner {
+      border: 1px solid var(--amber-dim);
+      border-radius: 4px !important;
+      padding: 0.85rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.1rem;
+    }
+    #qrcode { background: #fff; padding: 6px; line-height: 0; border: 2px solid var(--amber); }
+    .qr-desc { flex: 1; min-width: 210px; }
+    .qr-desc h3 {
+      font-family: var(--eva-telop);
+      font-weight: 700;
+      font-size: 1.35rem;
+      color: var(--amber);
+      line-height: 1;
+      margin-bottom: 0.16rem;
+      text-shadow: 0 0 8px rgba(255, 140, 20, 0.45);
+    }
+    .qr-desc p { font-size: 0.78rem; line-height: 1.5; color: #fed7aa; opacity: 0.9; }
+
+    /* Synapse Connectors */
+    .synapse-wrap { margin-top: 0.9rem; }
+    .nodes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 0.5rem;
+      padding: 0.8rem;
+    }
+    .syn-row {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.55rem;
+      border: 1px solid var(--amber-dim);
+      border-left: 6px solid var(--mint);
+      background: #040302;
+      padding: 0.45rem 0.65rem;
+      font-size: 0.78rem;
+    }
+    .syn-row::before {
+      content: "";
+      position: absolute;
+      top: 0; left: -35%;
+      width: 30%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(94, 242, 160, 0.14), transparent);
+      animation: syn-sweep 2.8s linear infinite;
+      pointer-events: none;
+    }
+    .syn-row:nth-child(2n)::before { animation-delay: -0.9s; }
+    .syn-row:nth-child(3n)::before { animation-delay: -1.8s; }
+    @keyframes syn-sweep { 0% { left: -35%; } 100% { left: 120%; } }
+    .syn-left { display: flex; align-items: center; gap: 0.5rem; min-width: 0; z-index: 1; }
+    .syn-id {
+      font-family: var(--eva-telop);
+      font-weight: 700;
+      font-size: 0.76rem;
+      color: #000;
+      background: var(--amber);
+      padding: 0 5px;
+      flex-shrink: 0;
+    }
+    .node-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text); }
+
+    /* MAGI Triad */
+    .triad {
+      margin-top: 0.9rem;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+    }
+    @media (max-width: 600px) { .triad { grid-template-columns: 1fr; } }
+    .magi-node {
+      border: 1px solid var(--amber-bright);
+      background: var(--panel);
+      padding: 0.55rem 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--eva-telop);
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+    .magi-node span { color: var(--amber); }
+    .magi-node strong { color: var(--mint); letter-spacing: 0.08em; }
+
+    .toast {
+      position: fixed;
+      bottom: 1.25rem; right: 1.25rem;
+      z-index: 1000;
+      padding: 0.6rem 1.05rem;
+      background: #000;
+      color: var(--mint);
+      border: 1px solid var(--mint);
+      box-shadow: 0 0 18px rgba(94, 242, 160, 0.35);
+      font-family: var(--eva-telop);
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.16s ease;
+      pointer-events: none;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body class="fx-on">
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-jp">特務機関</div>
+        <div>
+          <div class="brand-title">NERV // FFM-01 TELEMETRY</div>
+          <div class="brand-sub">UNIT: {{ user.username }} · MAGI-01 LINK</div>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="theme-switch">
+          <button class="theme-btn active" data-theme="original" onclick="setTheme('original')">ORIGINAL</button>
+          <button class="theme-btn" data-theme="modern" onclick="setTheme('modern')">MODERN</button>
+          <button class="theme-btn" data-theme="mono" onclick="setTheme('mono')">MONO</button>
+        </div>
+        <div id="status-badge" class="status-pill"><span class="status-dot"></span><span id="status-text">{{ user.status }}</span></div>
+      </div>
+    </header>
+
+    <!-- Tactical Alert Bar -->
+    <div class="alert-bar">
+      <div class="alert-group" id="alert-group">
+        <button class="alert-btn" data-mode="standby" onclick="setAlertMode('standby')">STANDBY</button>
+        <button class="alert-btn" data-mode="blue" onclick="setAlertMode('blue')">PATTERN BLUE</button>
+        <button class="alert-btn active" data-mode="critical" onclick="setAlertMode('critical')">CRITICAL</button>
+        <button class="alert-btn" data-mode="berserk" onclick="setAlertMode('berserk')">BERSERK 400%</button>
+      </div>
+    </div>
+
+    <section class="grid-2">
+      <!-- 7-Segment SVG Clock (Exact EVA-UI Layout) -->
+      <div class="eva-box red-frame" style="border-width:2px;display:flex;flex-direction:column;">
+        <div class="clock-top-bar" style="height:8px;background:#ff2a1a;width:100%;"></div>
+        <div style="flex:1;padding:0.45rem 0.8rem 0.55rem;display:grid;grid-template-columns:1fr 122px;gap:0.75rem;align-items:stretch;">
+          <div style="display:flex;flex-direction:column;justify-content:space-between;gap:0.35rem;min-width:0;">
+            <div style="display:flex;align-items:baseline;gap:0.85rem;">
+              <span class="jp clk-txt" style="font-size:1rem;">活動限界まで</span>
+              <span class="telop clk-txt" style="font-size:0.82rem;letter-spacing:0.08em;">ACTIVE TIME REMAINING</span>
+            </div>
+            <div class="seg-svg-wrap" id="seg-clock" style="padding:0;flex:1;display:flex;align-items:flex-end;"></div>
+            <div class="tempo-bar" id="tempo-bar">
+              <div class="tempo-item" onclick="setTempo(0)">STOP</div>
+              <div class="tempo-item" onclick="setTempo(1)">SLOW</div>
+              <div class="tempo-item" onclick="setTempo(2)">NORMAL</div>
+              <div class="tempo-item on" onclick="setTempo(3)">RACING</div>
+              <div class="tempo-item" onclick="setTempo(4)">DANGER</div>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;justify-content:center;gap:0.2rem;">
+            <div id="pwr-internal" onclick="setPowerSource('internal')" style="cursor:pointer;border:1.5px solid var(--clk);display:grid;grid-template-columns:1fr 30px;overflow:hidden;">
+              <div style="padding:0.12rem 0.4rem;display:flex;flex-direction:column;justify-content:center;">
+                <div class="jp clk-txt" style="font-size:0.88rem;line-height:1;">内部</div>
+                <div class="telop clk-txt" style="font-size:0.58rem;letter-spacing:0.06em;margin-top:1px;">INTERNAL</div>
+              </div>
+              <div id="stripes-int" class="pwr-stripes-wrap"><div class="pwr-stripes-inner"></div></div>
+            </div>
+            <div style="border:1px solid var(--clk);padding:0.1rem 0.4rem;opacity:0.88;">
+              <div class="jp clk-txt" style="font-size:0.56rem;line-height:1.1;">主電源供給システム</div>
+              <div class="telop clk-txt" style="font-size:0.46rem;letter-spacing:0.02em;">MAIN ENERGY SUPPLY</div>
+            </div>
+            <div id="pwr-external" onclick="setPowerSource('external')" style="cursor:pointer;border:1px solid var(--clk);display:grid;grid-template-columns:1fr 30px;overflow:hidden;opacity:0.42;">
+              <div style="padding:0.12rem 0.4rem;display:flex;flex-direction:column;justify-content:center;">
+                <div class="jp clk-txt" style="font-size:0.85rem;line-height:1;">外部</div>
+                <div class="telop clk-txt" style="font-size:0.58rem;letter-spacing:0.06em;margin-top:1px;">EXTERNAL</div>
+              </div>
+              <div id="stripes-ext" class="pwr-stripes-wrap" style="display:none;"><div class="pwr-stripes-inner"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- KPIs -->
+      <div class="eva-box" style="display:flex;flex-direction:column;">
+        <div class="box-head">
+          <span>SYNCHRO TELEMETRY // <span class="jp">同期率</span></span>
+          <span id="sync-live">SYNC 98.4%</span>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi">
+            <div class="kpi-top"><span>TRAFFIC</span><span class="jp">消費量</span></div>
+            <div id="traffic-val" class="kpi-val mint">—</div>
+            <div class="kpi-sub">A10 TRIM +12</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-top"><span>DATA QUOTA</span><span class="jp">許容量</span></div>
+            <div id="limit-val" class="kpi-val amber">—</div>
+            <div class="kpi-sub">COUNTER 74 KU</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-top"><span>CLUSTER</span><span class="tag-blue">PATTERN: BLUE</span></div>
+            <div class="kpi-val" style="color:#fff;">FFM-01</div>
+            <div class="kpi-sub">DE-CENTRAL // 443</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-top"><span>CHANNELS</span><span class="jp">深度</span></div>
+            <div class="kpi-val blue">{{ user.links | length }} LINK</div>
+            <div class="kpi-sub">WILDCARD SNI ACTIVE</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Phase Harmonics (Crisp Reference Oscilloscope) -->
+    <section class="eva-box wave-box">
+      <div class="box-head">
+        <span>PHASE HARMONICS // <span class="jp">同調波形</span></span>
+      </div>
+      <canvas id="wave-canvas"></canvas>
+    </section>
+
+    <!-- A.T. Field Monitor -->
+    <section class="eva-box at-field">
+      <div class="box-head">
+        <span>A.T. FIELD MONITOR // <span class="jp">絶対領域</span></span>
+        <span>UMBILICAL SUBSCRIPTION</span>
+      </div>
+      <div class="hazard">
+        <div class="at-banner-top"><div class="at-banner-pill">差し迫った脅威</div></div>
+      </div>
+      <div class="at-inner-stage">
+        <canvas id="at-canvas"></canvas>
+        <div class="at-content">
+          <div class="sub-bar">
+            <input id="sub-url" class="sub-input" type="text" readonly value="{{ user.subscription_url }}">
+            <button class="eva-btn mint" onclick="copyText('{{ user.subscription_url }}', 'SUBSCRIPTION COPIED')">COPY LINK</button>
+          </div>
+
+          <div class="apps-grid">
+            <a id="btn-happ" class="eva-btn" href="#">HAPP</a>
+            <a id="btn-v2rayng" class="eva-btn" href="#">V2RAYNG</a>
+            <a id="btn-hiddify" class="eva-btn" href="#">HIDDIFY</a>
+            <a id="btn-streisand" class="eva-btn" href="#">STREISAND</a>
+            <a id="btn-shadowrocket" class="eva-btn" href="#">SHADOWROCKET</a>
+            <a id="btn-clash" class="eva-btn" href="#">CLASH / MIHOMO</a>
+          </div>
+
+          <div class="inset-frame">
+            <div class="inset-inner">
+              <div id="qrcode"></div>
+              <div class="qr-desc">
+                <h3>{{ user.username }} // FIELD IN OPERATION</h3>
+                <p>
+                  FIELD STRENGTH AT ABSOLUTE LIMIT · Сканируй QR-код в клиенте (Happ, Hiddify, v2rayNG, Streisand, Shadowrocket) или нажми импорт. Все {{ user.links | length }} каналов активны.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="hazard"></div>
+    </section>
+
+    <!-- Synapse Connectors -->
+    <section class="eva-box synapse-wrap">
+      <div class="box-head">
+        <span>SYNAPSE CONNECTORS // <span class="jp">神経接続</span> · {{ user.links | length }}/{{ user.links | length }}</span>
+        <span>MANUAL OVERRIDE</span>
+      </div>
+      <div class="nodes-grid">
+        {% for link in user.links %}
+        <div class="syn-row">
+          <div class="syn-left">
+            <span class="syn-id">CH-{{ "%02d" % loop.index }}</span>
+            <span class="node-name" data-link="{{ link }}"></span>
+          </div>
+          <button class="eva-btn" style="padding:0.22rem 0.55rem;font-size:0.76rem;z-index:1;" onclick="copyText(this.previousElementSibling.querySelector('.node-name').dataset.link, 'CHANNEL COPIED')">COPY</button>
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+
+    <!-- TRIAD CONSENSUS // 三層決議 -->
+    <section class="eva-box" style="margin-top:0.9rem;">
+      <div class="box-head">
+        <span>TRIAD CONSENSUS // <span class="jp">三層決議</span></span>
+        <span>MAGI-SYSTEM</span>
+      </div>
+      <div style="position:relative;padding:0.9rem;background:#030202;">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:0.75rem;margin-bottom:-18px;position:relative;z-index:2;pointer-events:none;">
+          <div id="triad-meta" style="font-size:0.75rem;line-height:1.45;color:#ff9d4c;">
+            <div style="font-family:var(--eva-telop);font-weight:700;font-size:0.95rem;letter-spacing:0.06em;">NODE : CASPER·3</div>
+            <div>KIND : CHAMBER</div>
+            <div>STATUS : NOMINAL</div>
+            <div>VERDICT : APPROVE</div>
+            <div>VALUE : LOAD 71%</div>
+          </div>
+          <div style="text-align:center;">
+            <div class="jp" style="font-size:1.75rem;color:#ff9d4c;line-height:1.05;text-shadow:0 0 10px rgba(255,140,20,0.5);">決議</div>
+            <div style="margin-top:0.25rem;border:1.5px solid #5ef2a0;color:#5ef2a0;padding:2px 10px;font-size:0.78rem;font-weight:700;background:rgba(94,242,160,0.08);">可決 3/3</div>
+          </div>
+        </div>
+
+        <svg id="triad-svg" viewBox="0 0 760 285" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;">
+          <!-- Bus channels connecting nodes to TRIAD -->
+          <path d="M380,108 L380,155" stroke="#ff8c14" stroke-width="20"/>
+          <path d="M380,108 L380,155" stroke="#5a2605" stroke-width="16"/>
+          <path d="M240,205 L350,168" stroke="#ff8c14" stroke-width="18"/>
+          <path d="M240,205 L350,168" stroke="#5a2605" stroke-width="14"/>
+          <path d="M520,205 L410,168" stroke="#ff8c14" stroke-width="18"/>
+          <path d="M520,205 L410,168" stroke="#5a2605" stroke-width="14"/>
+
+          <!-- Animated data packets along buses -->
+          <rect id="pkt-top" x="374" y="122" width="12" height="12" fill="#5ef2a0"/>
+          <rect id="pkt-left" x="285" y="182" width="12" height="12" fill="#5ef2a0"/>
+          <rect id="pkt-right" x="465" y="182" width="12" height="12" fill="#5ef2a0"/>
+
+          <!-- MELCHIOR·1 (Top Amber Trapezoid) -->
+          <g id="node-cortex" style="cursor:pointer;" onclick="selectTriad('cortex')">
+            <polygon id="poly-cortex" points="255,8 505,8 505,82 475,112 285,112 255,82" fill="#f3b229" stroke="#ff8c14" stroke-width="3"/>
+            <text x="380" y="57" text-anchor="middle" fill="#120b02" font-family="Barlow Condensed, sans-serif" font-weight="700" font-size="25" letter-spacing="1">MELCHIOR·1</text>
+            <text x="380" y="79" text-anchor="middle" fill="#2c1a04" font-family="Share Tech Mono, monospace" font-size="13">LOAD 88%</text>
+          </g>
+          <rect x="514" y="8" width="26" height="58" fill="#050403" stroke="#ff8c14" stroke-width="1.5"/>
+          <text x="527" y="31" text-anchor="middle" fill="#5ef2a0" font-family="Shippori Mincho, serif" font-weight="800" font-size="16">可</text>
+          <text x="527" y="53" text-anchor="middle" fill="#5ef2a0" font-family="Shippori Mincho, serif" font-weight="800" font-size="16">決</text>
+
+          <!-- BALTHASAR·2 (Bottom-Left Mint Trapezoid) -->
+          <g id="node-medulla" style="cursor:pointer;" onclick="selectTriad('medulla')">
+            <polygon id="poly-medulla" points="58,170 232,170 268,206 268,274 58,274" fill="#63ebac" stroke="#ff8c14" stroke-width="3"/>
+            <text x="158" y="220" text-anchor="middle" fill="#041c12" font-family="Barlow Condensed, sans-serif" font-weight="700" font-size="24" letter-spacing="1">BALTHASAR·2</text>
+            <text x="158" y="242" text-anchor="middle" fill="#0a3322" font-family="Share Tech Mono, monospace" font-size="13">LOAD 79%</text>
+          </g>
+          <rect x="22" y="170" width="26" height="58" fill="#050403" stroke="#ff8c14" stroke-width="1.5"/>
+          <text x="35" y="193" text-anchor="middle" fill="#5ef2a0" font-family="Shippori Mincho, serif" font-weight="800" font-size="16">可</text>
+          <text x="35" y="215" text-anchor="middle" fill="#5ef2a0" font-family="Shippori Mincho, serif" font-weight="800" font-size="16">決</text>
+
+          <!-- CASPER·3 (Bottom-Right Mint Trapezoid, active white border) -->
+          <g id="node-thalamus" style="cursor:pointer;" onclick="selectTriad('thalamus')">
+            <polygon id="poly-thalamus" points="528,170 702,170 702,274 492,274 492,206" fill="#63ebac" stroke="#f5f5f5" stroke-width="3.5"/>
+            <text x="602" y="220" text-anchor="middle" fill="#041c12" font-family="Barlow Condensed, sans-serif" font-weight="700" font-size="24" letter-spacing="1">CASPER·3</text>
+            <text x="602" y="242" text-anchor="middle" fill="#0a3322" font-family="Share Tech Mono, monospace" font-size="13">LOAD 71%</text>
+          </g>
+          <rect x="712" y="170" width="26" height="58" fill="#050403" stroke="#ff8c14" stroke-width="1.5"/>
+          <text x="725" y="193" text-anchor="middle" fill="#5ef2a0" font-family="Shippori Mincho, serif" font-weight="800" font-size="16">可</text>
+          <text x="725" y="215" text-anchor="middle" fill="#5ef2a0" font-family="Shippori Mincho, serif" font-weight="800" font-size="16">決</text>
+
+          <!-- Central TRIAD Hub -->
+          <rect x="312" y="142" width="136" height="38" fill="#040302" stroke="#ff8c14" stroke-width="2.5"/>
+          <text x="380" y="168" text-anchor="middle" fill="#ff9d4c" font-family="Shippori Mincho, serif" font-weight="800" font-size="20" letter-spacing="3">TRIAD</text>
+        </svg>
+      </div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast">COPIED</div>
+
+  <script>
+    function toggleFx() {
+      document.body.classList.toggle("fx-on");
+      const btn = document.getElementById("fx-toggle");
+      const on = document.body.classList.contains("fx-on");
+      btn.classList.toggle("active", on);
+      btn.textContent = on ? "FX: ON" : "FX: OFF";
+    }
+
+    function fmtBytes(b) {
+      if (!b || b <= 0) return "0 B";
+      const k = 1024, sizes = ["B", "KB", "MB", "GB", "TB"];
+      const i = Math.floor(Math.log(b) / Math.log(k));
+      return (b / Math.pow(k, i)).toFixed(2) + " " + sizes[i];
+    }
+
+    const used = Number("{{ user.used_traffic or 0 }}");
+    const limit = Number("{{ user.data_limit or 0 }}");
+    const expireTs = Number("{{ user.expire or 0 }}");
+
+    document.getElementById("traffic-val").textContent = fmtBytes(used);
+    document.getElementById("limit-val").textContent = limit > 0 ? fmtBytes(limit) : "∞ UNLIMITED";
+    const expEl = document.getElementById("expire-val"); if (expEl) expEl.textContent = expireTs > 0
+      ? new Date(expireTs * 1000).toLocaleDateString("ru-RU")
+      : "PERPETUAL";
+
+    const st = String("{{ user.status }}").toLowerCase();
+    const badge = document.getElementById("status-badge");
+    const stText = document.getElementById("status-text");
+    if (st.includes("active")) {
+      stText.textContent = "ACTIVE // NOMINAL";
+    } else {
+      badge.classList.add("inactive");
+      stText.textContent = "EMERGENCY // " + st.replace("userstatus.", "").toUpperCase();
+    }
+
+    // Authentic 7-segment SVG display
+    const SEG_MAP = {
+      "0": [1,1,1,1,1,1,0],
+      "1": [0,1,1,0,0,0,0],
+      "2": [1,1,0,1,1,0,1],
+      "3": [1,1,1,1,0,0,1],
+      "4": [0,1,1,0,0,1,1],
+      "5": [1,0,1,1,0,1,1],
+      "6": [1,0,1,1,1,1,1],
+      "7": [1,1,1,0,0,0,0],
+      "8": [1,1,1,1,1,1,1],
+      "9": [1,1,1,1,0,1,1]
+    };
+    const SEG_POLYS = [
+      "8,1 44,1 36,12 16,12",              // a (thick top)
+      "46,3 51,8 51,40 45,43 39,37 39,14", // b (thick top-right)
+      "45,44 51,47 51,78 46,83 39,72 39,50", // c (thick bot-right)
+      "8,84 44,84 36,73 16,73",            // d (thick bottom)
+      "1,47 7,44 13,50 13,72 6,83 1,78",   // e (thick bot-left)
+      "1,8 6,3 13,14 13,37 7,43 1,40",     // f (thick top-left)
+      "9,39 43,39 47,43 43,48 9,48 5,43"   // g (thick middle)
+    ];
+
+
+
+    let powerSrc = "internal";
+    function setPowerSource(src) {
+      powerSrc = src;
+      const isExt = src === "external";
+      document.body.classList.toggle("pwr-ext", isExt);
+      document.getElementById("pwr-internal").style.opacity = isExt ? "0.42" : "1";
+      document.getElementById("pwr-external").style.opacity = isExt ? "1" : "0.42";
+      document.getElementById("stripes-int").style.display = isExt ? "none" : "block";
+      document.getElementById("stripes-ext").style.display = isExt ? "block" : "none";
+    }
+
+    let alertMode = "critical";
+    let emergencyOn = false;
+    function setAlertMode(mode) {
+      alertMode = mode;
+      document.body.classList.remove("pattern-blue", "berserk-mode");
+      document.querySelectorAll("#alert-group .alert-btn").forEach(b => {
+        b.classList.remove("active", "active-blue", "active-standby");
+        if (b.dataset.mode === mode) {
+          if (mode === "blue") b.classList.add("active-blue");
+          else if (mode === "standby") b.classList.add("active-standby");
+          else b.classList.add("active");
+        }
+      });
+      if (mode === "standby") { setTempo(1); setPowerSource("external"); }
+      else if (mode === "blue") { document.body.classList.add("pattern-blue"); setTempo(2); setPowerSource("external"); }
+      else if (mode === "critical") { setTempo(3); setPowerSource("internal"); }
+      else if (mode === "berserk") { setPowerSource("internal");
+        document.body.classList.add("berserk-mode");
+        setTempo(4);
+        syncEl.textContent = "SYNC 400.0%";
+      }
+    }
+    function toggleEmergency() {
+      emergencyOn = !emergencyOn;
+      document.getElementById("emg-btn").classList.toggle("on", emergencyOn);
+      document.body.classList.toggle("danger-mode", emergencyOn);
+      if (emergencyOn) setTempo(4);
+      else setAlertMode(alertMode);
+    }
+
+    let tempoMode = 3;
+    const TEMPO_SPEEDS = [0, 0.35, 0.85, 1.35, 2.6];
+    let animSpeed = TEMPO_SPEEDS[3];
+
+    function setTempo(idx) {
+      tempoMode = idx;
+      animSpeed = TEMPO_SPEEDS[idx] ?? 1;
+      document.body.classList.toggle("anim-paused", idx === 0);
+      document.body.classList.toggle("danger-mode", idx === 4);
+      document.querySelectorAll("#tempo-bar .tempo-item").forEach((el, i) => {
+        el.classList.toggle("on", i === idx);
+      });
+    }
+
+    function setTheme(name) {
+      document.body.classList.remove("theme-modern", "theme-mono");
+      if (name === "modern") document.body.classList.add("theme-modern");
+      if (name === "mono") document.body.classList.add("theme-mono");
+      document.querySelectorAll(".theme-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.theme === name);
+      });
+      try { localStorage.setItem("eva_theme", name); } catch {}
+    }
+    try {
+      const savedTheme = localStorage.getItem("eva_theme");
+      if (savedTheme && ["original", "modern", "mono"].includes(savedTheme)) setTheme(savedTheme);
+    } catch {}
+
+    function renderSevenSeg(str) {
+      let x = 8;
+      let inner = "";
+      const parts = str.split(":");
+      // Format H:MM:SS or HH:MM:CS with last 2 digits smaller & baseline-aligned
+      const chars = str.split("");
+      const dotIdx = str.indexOf(".");
+      for (let idx = 0; idx < chars.length; idx++) {
+        const ch = chars[idx];
+        const isTail = dotIdx !== -1 && idx > dotIdx;
+        if (ch === ":") {
+          inner += `<g transform="translate(${x},0)">
+            <circle cx="9" cy="36" r="5.5" fill="var(--clk, #ff2a1a)"/>
+            <circle cx="9" cy="76" r="5.5" fill="var(--clk, #ff2a1a)"/>
+          </g>`;
+          x += 20;
+        } else if (ch === ".") {
+          inner += `<g transform="translate(${x},0)">
+            <circle cx="9" cy="52" r="4.5" fill="var(--clk, #ff2a1a)"/>
+            <circle cx="9" cy="84" r="4.5" fill="var(--clk, #ff2a1a)"/>
+          </g>`;
+          x += 18;
+        } else {
+          const bits = SEG_MAP[ch] || [0,0,0,0,0,0,0];
+          let segs = "";
+          for (let i = 0; i < 7; i++) {
+            const fill = bits[i] ? "var(--clk, #ff2a1a)" : "var(--clk-dim, #240605)";
+            segs += `<polygon points="${SEG_POLYS[i]}" fill="${fill}"/>`;
+          }
+          if (isTail) {
+            inner += `<g transform="translate(${x},29) scale(0.68, 0.96)">${segs}</g>`;
+            x += 36;
+          } else {
+            inner += `<g transform="translate(${x},0) scale(0.92, 1.32)">${segs}</g>`;
+            x += 49;
+          }
+        }
+      }
+      document.getElementById("seg-clock").innerHTML =
+        `<svg viewBox="0 0 ${x + 6} 108" style="width:100%;height:auto;display:block;" xmlns="http://www.w3.org/2000/svg"><g transform="skewX(-4) translate(8,0)">${inner}</g></svg>`;
+    }
+
+    const pwrInt = document.getElementById("pwr-internal");
+    const pwrExt = document.getElementById("pwr-external");
+    const syncEl = document.getElementById("sync-live");
+    function updateClock() {
+      const now = Date.now();
+      let str = "00:00:00.00";
+      if (expireTs > 0) {
+        const diffMs = Math.max(0, expireTs * 1000 - now);
+        const diff = Math.floor(diffMs / 1000);
+        const h = String(Math.floor(diff / 3600)).padStart(2, "0");
+        const m = String(Math.floor((diff % 3600) / 60)).padStart(2, "0");
+        const s = String(diff % 60).padStart(2, "0");
+        const cs = String(Math.floor((diffMs % 1000) / 10)).padStart(2, "0");
+        str = `${h.slice(-2)}:${m}:${s}.${cs}`;
+
+      } else {
+        const dt = new Date(now);
+        const cs = String(Math.floor(dt.getUTCMilliseconds() / 10)).padStart(2, "0");
+        str = dt.toISOString().slice(11, 19) + "." + cs;
+
+      }
+      if (tempoMode !== 0) renderSevenSeg(str);
+    }
+    setInterval(updateClock, 45);
+    updateClock();
+
+    setInterval(() => {
+      if (alertMode === "berserk") syncEl.textContent = `SYNC ${(398 + Math.random() * 4).toFixed(1)}%`; else syncEl.textContent = `SYNC ${(98.1 + Math.random() * 0.8).toFixed(1)}%`;
+    }, 1200);
+
+    // Deep links & QR
+    const subUrl = "{{ user.subscription_url }}";
+    const subB64 = btoa(unescape(encodeURIComponent(subUrl)));
+    document.getElementById("btn-happ").href = "happ://add/" + subUrl;
+    document.getElementById("btn-v2rayng").href = "v2rayng://install-config?url=" + encodeURIComponent(subUrl);
+    document.getElementById("btn-hiddify").href = "hiddify://import/" + subUrl + "#FFM-01";
+    document.getElementById("btn-streisand").href = "streisand://import/" + subUrl;
+    document.getElementById("btn-shadowrocket").href = "sub://" + subB64;
+    document.getElementById("btn-clash").href = "clash://install-config?url=" + encodeURIComponent(subUrl);
+
+    if (window.QRCode) {
+      new QRCode(document.getElementById("qrcode"), {
+        text: subUrl, width: 120, height: 120,
+        colorDark: "#000000", colorLight: "#ffffff",
+        correctLevel: QRCode.CorrectLevel.M
+      });
+    }
+
+    document.querySelectorAll(".node-name").forEach(el => {
+      const link = el.dataset.link || "";
+      const hashIdx = link.indexOf("#");
+      if (hashIdx !== -1) {
+        try { el.textContent = decodeURIComponent(link.slice(hashIdx + 1)); }
+        catch { el.textContent = link.slice(hashIdx + 1); }
+      } else {
+        el.textContent = link.slice(0, 36) + "...";
+      }
+    });
+
+    function copyText(text, msg) {
+      navigator.clipboard.writeText(text).then(() => {
+        const t = document.getElementById("toast");
+        t.textContent = msg || "COPIED";
+        t.classList.add("show");
+        setTimeout(() => t.classList.remove("show"), 2000);
+      });
+    }
+
+    // 1. Crisp EVA-UI Phase Harmonics Oscilloscope (exact multi-trace + ellipses + -5..+5 scale)
+    const waveCanvas = document.getElementById("wave-canvas");
+    const wctx = waveCanvas.getContext("2d");
+    let wt = 0;
+
+    function renderWaves() {
+      const dpr = window.devicePixelRatio || 1;
+      const cssW = waveCanvas.parentElement.clientWidth - 2;
+      const cssH = 330;
+      if (waveCanvas.width !== Math.floor(cssW * dpr)) {
+        waveCanvas.width = Math.floor(cssW * dpr);
+        waveCanvas.height = Math.floor(cssH * dpr);
+      }
+      wctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      wctx.clearRect(0, 0, cssW, cssH);
+
+      const topY = 12;
+      const botY = cssH - 22;
+      const midY = (topY + botY) / 2;
+      const amp = (botY - topY) * 0.31;
+
+      // Top & bottom crisp white bars
+      wctx.strokeStyle = "#e5e5e5";
+      wctx.lineWidth = 2;
+      wctx.beginPath(); wctx.moveTo(0, topY); wctx.lineTo(cssW, topY); wctx.stroke();
+      wctx.lineWidth = 1.2;
+      wctx.beginPath(); wctx.moveTo(0, botY); wctx.lineTo(cssW, botY); wctx.stroke();
+
+      // Bottom scale ticks -5 .. 0 .. +5
+      wctx.fillStyle = "#d4d4d4";
+      wctx.strokeStyle = "#d4d4d4";
+      wctx.font = "11px Share Tech Mono, monospace";
+      wctx.textAlign = "center";
+      for (let i = -5; i <= 5; i++) {
+        const x = cssW * (0.5 + i * 0.088);
+        const tickH = i === 0 ? 7 : 4;
+        wctx.beginPath(); wctx.moveTo(x, botY); wctx.lineTo(x, botY + tickH); wctx.stroke();
+        const label = i > 0 ? `+${i}` : String(i);
+        wctx.fillText(label, x, botY + 17);
+      }
+
+      // 3 rows of '+' crosshair markers
+      wctx.fillStyle = "rgba(255, 255, 255, 0.55)";
+      wctx.font = "14px monospace";
+      const rowYs = [topY + 24, midY + 4, botY - 14];
+      for (let c = 0; c < 4; c++) {
+        const gx = cssW * (0.18 + c * 0.21);
+        for (const gy of rowYs) {
+          wctx.fillText("+", gx, gy);
+        }
+      }
+
+      // Exact EVA-UI per-trace color palette (deep red tail -> orange -> magenta -> violet -> cyan-blue front)
+      const traces = [
+        { offset: 2.55, color: "rgba(115, 16, 14, 0.45)", w: 1.1 },
+        { offset: 2.15, color: "rgba(155, 22, 16, 0.55)", w: 1.15 },
+        { offset: 1.78, color: "rgba(195, 32, 18, 0.65)", w: 1.2 },
+        { offset: 1.44, color: "rgba(230, 50, 22, 0.72)", w: 1.25 },
+        { offset: 1.14, color: "rgba(255, 82, 24, 0.80)", w: 1.3 },
+        { offset: 0.88, color: "rgba(255, 118, 32, 0.86)", w: 1.35 },
+        { offset: 0.66, color: "rgba(255, 138, 56, 0.90)", w: 1.4 },
+        { offset: 0.48, color: "rgba(235, 100, 125, 0.92)", w: 1.45 },
+        { offset: 0.33, color: "rgba(198, 86, 198, 0.95)", w: 1.5 },
+        { offset: 0.20, color: "rgba(148, 102, 238, 0.96)", w: 1.55 },
+        { offset: 0.09, color: "rgba(96, 134, 252, 0.98)", w: 1.65 },
+        { offset: 0.00, color: "rgba(72, 174, 255, 1.00)", w: 1.8 }
+      ];
+      const count = traces.length;
+      const cycles = 1.55;
+      const steepAmp = (botY - topY) * 0.36;
+
+      const getY = (x, idx) => {
+        const angle = (x / cssW) * Math.PI * 2 * cycles - wt * 0.026 + traces[idx].offset;
+        return midY + Math.sin(angle) * steepAmp;
+      };
+
+      // Draw traces back-to-front (each trace has its own solid spectral color)
+      for (let idx = 0; idx < count; idx++) {
+        wctx.beginPath();
+        wctx.strokeStyle = traces[idx].color;
+        wctx.lineWidth = traces[idx].w;
+        for (let x = 0; x <= cssW; x += 2) {
+          const y = getY(x, idx);
+          if (x === 0) wctx.moveTo(x, y);
+          else wctx.lineTo(x, y);
+        }
+        wctx.stroke();
+      }
+
+      // Tall violet phase ellipses spanning between front blue and mid orange
+      wctx.strokeStyle = "rgba(195, 88, 212, 0.85)";
+      wctx.lineWidth = 1.25;
+      const stepX = Math.max(26, cssW / 24);
+      for (let x = stepX * 0.5; x < cssW; x += stepX) {
+        const yFront = getY(x, count - 1);
+        const yMid = getY(x, count - 6);
+        const cy = (yFront + yMid) / 2;
+        const ry = Math.abs(yFront - yMid) / 2;
+        if (ry > 3) {
+          wctx.beginPath();
+          wctx.ellipse(x, cy, 4.5, ry, 0, 0, Math.PI * 2);
+          wctx.stroke();
+        }
+      }
+
+      wt += animSpeed;
+      requestAnimationFrame(renderWaves);
+    }
+    renderWaves();
+
+    // 2. A.T. Field Hex Canvas with side tick rulers & glowing hex core
+    const atCanvas = document.getElementById("at-canvas");
+    const actx = atCanvas.getContext("2d");
+    let atT = 0;
+
+    function drawHex(cx, cy, r, stroke, fill) {
+      actx.beginPath();
+      for (let i = 0; i < 6; i++) {
+        const a = (Math.PI / 3) * i + Math.PI / 6;
+        const x = cx + r * Math.cos(a);
+        const y = cy + r * Math.sin(a);
+        if (i === 0) actx.moveTo(x, y);
+        else actx.lineTo(x, y);
+      }
+      actx.closePath();
+      if (fill) { actx.fillStyle = fill; actx.fill(); }
+      actx.strokeStyle = stroke;
+      actx.lineWidth = 1;
+      actx.stroke();
+    }
+
+    function renderAT() {
+      const rect = atCanvas.parentElement.getBoundingClientRect();
+      const w = Math.floor(rect.width);
+      const h = Math.floor(rect.height);
+      if (atCanvas.width !== w || atCanvas.height !== h) {
+        atCanvas.width = w;
+        atCanvas.height = h;
+      }
+      actx.clearRect(0, 0, w, h);
+
+      const r = 18;
+      const dx = r * Math.sqrt(3);
+      const dy = r * 1.5;
+      const midX = w / 2;
+      const midY = h * 0.42;
+      const maxR = Math.hypot(midX, midY);
+      const ring = (atT * 2.8) % (maxR + 100);
+
+      for (let row = -1; row * dy < h + r; row++) {
+        for (let col = -1; col * dx < w + r; col++) {
+          const cx = col * dx + (row % 2 === 0 ? 0 : dx / 2);
+          const cy = row * dy;
+          const dist = Math.hypot(cx - midX, cy - midY);
+          const ratioY = cy / Math.max(1, h);
+
+          const waveDist = Math.abs(dist - ring);
+          const boost = waveDist < 42 ? (1 - waveDist / 42) : 0;
+
+          let stroke = ratioY < 0.52
+            ? `rgba(56, 189, 248, ${(0.22 + 0.45 * boost).toFixed(2)})`
+            : `rgba(94, 242, 160, ${(0.22 + 0.45 * boost).toFixed(2)})`;
+          let fill = boost > 0.25 ? `rgba(255, 140, 20, ${(boost * 0.1).toFixed(3)})` : null;
+
+          if (dist < 64) {
+            const corePulse = 0.45 + 0.4 * Math.sin(atT * 0.09);
+            fill = `rgba(255, 90, 30, ${((1 - dist / 64) * corePulse).toFixed(3)})`;
+            stroke = "rgba(255, 140, 20, 0.72)";
+          }
+          drawHex(cx, cy, r - 0.8, stroke, fill);
+        }
+      }
+
+      // Left & Right Vertical Tick Rulers (like original A.T. Field Monitor)
+      actx.strokeStyle = "rgba(56, 189, 248, 0.55)";
+      actx.lineWidth = 1;
+      for (let y = 10; y < h - 10; y += 8) {
+        const len = (y % 32 === 10) ? 10 : 5;
+        actx.beginPath(); actx.moveTo(4, y); actx.lineTo(4 + len, y); actx.stroke();
+        actx.beginPath(); actx.moveTo(w - 4, y); actx.lineTo(w - 4 - len, y); actx.stroke();
+      }
+
+      atT += animSpeed;
+      requestAnimationFrame(renderAT);
+    }
+    renderAT();
+
+    // 3. TRIAD Consensus interactive nodes & packet animation
+    const triadData = {
+      cortex:   { name: "MELCHIOR·1",   kind: "REALITY", status: "NOMINAL", verdict: "APPROVE", load: "88%" },
+      medulla:  { name: "BALTHASAR·2",  kind: "XHTTP+WS", status: "NOMINAL", verdict: "APPROVE", load: "79%" },
+      thalamus: { name: "CASPER·3", kind: "CHAMBER", status: "NOMINAL", verdict: "APPROVE", load: "71%" }
+    };
+    function selectTriad(key) {
+      const d = triadData[key];
+      document.getElementById("triad-meta").innerHTML = `
+        <div style="font-family:var(--eva-telop);font-weight:700;font-size:0.95rem;letter-spacing:0.06em;">NODE : ${d.name}</div>
+        <div>KIND : ${d.kind}</div>
+        <div>STATUS : ${d.status}</div>
+        <div>VERDICT : ${d.verdict}</div>
+        <div>VALUE : LOAD ${d.load}</div>`;
+      ["cortex", "medulla", "thalamus"].forEach(k => {
+        const poly = document.getElementById("poly-" + k);
+        poly.setAttribute("stroke", k === key ? "#f5f5f5" : "#ff8c14");
+        poly.setAttribute("stroke-width", k === key ? "3.5" : "3");
+      });
+    }
+    let pt = 0;
+    function animTriad() {
+      const p1 = (pt % 100) / 100;
+      const p2 = ((pt + 33) % 100) / 100;
+      const p3 = ((pt + 66) % 100) / 100;
+
+      // Top bus: (380, 112) -> (380, 142)
+      document.getElementById("pkt-top").setAttribute("x", 380 - 6);
+      document.getElementById("pkt-top").setAttribute("y", 112 + p1 * 18);
+
+      // Left bus: exact line (240, 205) -> (350, 168)
+      const lx = 252 + p2 * (312 - 252);
+      const ly = 205 + (lx - 240) * (168 - 205) / (350 - 240);
+      document.getElementById("pkt-left").setAttribute("x", lx - 6);
+      document.getElementById("pkt-left").setAttribute("y", ly - 6);
+
+      // Right bus: exact line (520, 205) -> (410, 168)
+      const rx = 508 - p3 * (508 - 448);
+      const ry = 205 + (rx - 520) * (168 - 205) / (410 - 520);
+      document.getElementById("pkt-right").setAttribute("x", rx - 6);
+      document.getElementById("pkt-right").setAttribute("y", ry - 6);
+
+      pt += 1.2 * animSpeed;
+      requestAnimationFrame(animTriad);
+    }
+    animTriad();
+
+  </script>
+</body>
+</html>
