@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/nerv-banner.svg" alt="NERV MARZBAN UI Banner" width="100%">
+  <img src="assets/nerv-banner.svg?v=2" alt="NERV MARZBAN UI Banner" width="100%">
 </p>
 
 <p align="center">
@@ -120,4 +120,4 @@ nerv-marzban-ui/
 
 Licensed under the [MIT License](LICENSE).
 
-<p align="center"><img src="assets/nerv-footer.svg" alt="NERV Footer" width="100%"></p>
+<p align="center"><img src="assets/nerv-footer.svg?v=2" alt="NERV Footer" width="100%"></p>
