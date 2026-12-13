@@ -13,7 +13,7 @@
   <polygon points="0,0 58,0 46,44 0,44" fill="#ef2318"/>
   <text x="24" y="30" text-anchor="middle" fill="#050403" font-size="22" class="h">02</text>
   <text x="68" y="29" fill="#ef2318" font-size="21" class="h">SYSTEM MODULES</text>
-  <text x="360" y="27" fill="#ff8c14" opacity="0.72" font-size="11" class="m">機体機能 // EVA-UI TELEMETRY MATRIX</text>
+  <text x="366" y="27" fill="#ff8c14" opacity="0.72" font-size="11" class="m">機体機能 // EVA-UI TELEMETRY MATRIX</text>
   <rect x="822" y="11" width="118" height="22" fill="#050403" stroke="#ef2318" stroke-opacity="0.7" stroke-width="1"/>
   <text x="881" y="26" text-anchor="middle" fill="#ef2318" font-size="10" class="m">10 MODULES</text>
   <rect width="960" height="44" fill="url(#sc)" pointer-events="none"/>

@@ -4,8 +4,8 @@
       <rect width="4" height="2" fill="#000000" opacity="0.32"/>
     </pattern>
     <style>
-      .mono { font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-weight: 700; letter-spacing: 0.1em; }
-      .lbl  { font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-weight: 700; letter-spacing: 0.14em; font-size: 9px; }
+      .mono { font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-weight: 700; letter-spacing: 0.06em; }
+      .lbl  { font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-weight: 700; letter-spacing: 0.12em; font-size: 9px; }
       @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0.2; } }
       .b1 { animation: blink 1.8s infinite; }
       .b2 { animation: blink 2.4s infinite 0.5s; }
@@ -18,46 +18,46 @@
 
   <!-- Module 1: LICENSE // MIT -->
   <g transform="translate(0,4)">
-    <polygon points="0,0 180,0 188,8 188,46 8,46 0,38" fill="#0c0805" stroke="#ff8c14" stroke-width="1.2"/>
+    <polygon points="0,0 174,0 182,8 182,46 8,46 0,38" fill="#0c0805" stroke="#ff8c14" stroke-width="1.2"/>
     <rect x="0" y="0" width="6" height="38" fill="#ff8c14"/>
-    <circle cx="174" cy="12" r="3" fill="#ff8c14" class="b1"/>
-    <text x="16" y="17" fill="#ff8c14" opacity="0.75" class="lbl">CLEARANCE</text>
-    <text x="16" y="36" fill="#ff8c14" font-size="14" class="mono">LICENSE // MIT</text>
+    <circle cx="168" cy="12" r="3" fill="#ff8c14" class="b1"/>
+    <text x="15" y="17" fill="#ff8c14" opacity="0.75" class="lbl">CLEARANCE</text>
+    <text x="15" y="36" fill="#ff8c14" font-size="12.5" class="mono">LICENSE // MIT</text>
   </g>
 
   <!-- Module 2: MARZBAN // JINJA2 -->
-  <g transform="translate(196,4)">
-    <polygon points="0,0 184,0 192,8 192,46 8,46 0,38" fill="#0d0404" stroke="#ef2318" stroke-width="1.2"/>
+  <g transform="translate(190,4)">
+    <polygon points="0,0 182,0 190,8 190,46 8,46 0,38" fill="#0d0404" stroke="#ef2318" stroke-width="1.2"/>
     <rect x="0" y="0" width="6" height="38" fill="#ef2318"/>
-    <circle cx="178" cy="12" r="3" fill="#ef2318" class="b2"/>
-    <text x="16" y="17" fill="#ef2318" opacity="0.8" class="lbl">TARGET ENGINE</text>
-    <text x="16" y="36" fill="#ef2318" font-size="14" class="mono">MARZBAN // JINJA2</text>
+    <circle cx="176" cy="12" r="3" fill="#ef2318" class="b2"/>
+    <text x="15" y="17" fill="#ef2318" opacity="0.8" class="lbl">TARGET ENGINE</text>
+    <text x="15" y="36" fill="#ef2318" font-size="12.5" class="mono">MARZBAN // JINJA2</text>
   </g>
 
   <!-- Module 3: THEMES // 3 MODES -->
-  <g transform="translate(396,4)">
-    <polygon points="0,0 202,0 210,8 210,46 8,46 0,38" fill="#040d08" stroke="#5ef2a0" stroke-width="1.2"/>
+  <g transform="translate(388,4)">
+    <polygon points="0,0 214,0 222,8 222,46 8,46 0,38" fill="#040d08" stroke="#5ef2a0" stroke-width="1.2"/>
     <rect x="0" y="0" width="6" height="38" fill="#5ef2a0"/>
-    <circle cx="196" cy="12" r="3" fill="#5ef2a0" class="b3"/>
-    <text x="16" y="17" fill="#5ef2a0" opacity="0.75" class="lbl">DISPLAY MATRIX</text>
-    <text x="16" y="36" fill="#5ef2a0" font-size="14" class="mono">ORIG · MODERN · MONO</text>
+    <circle cx="208" cy="12" r="3" fill="#5ef2a0" class="b3"/>
+    <text x="15" y="17" fill="#5ef2a0" opacity="0.75" class="lbl">DISPLAY MATRIX</text>
+    <text x="15" y="36" fill="#5ef2a0" font-size="12" class="mono">ORIG · MODERN · MONO</text>
   </g>
 
   <!-- Module 4: STACK // ZERO-BUILD -->
-  <g transform="translate(614,4)">
-    <polygon points="0,0 176,0 184,8 184,46 8,46 0,38" fill="#04090e" stroke="#38bdf8" stroke-width="1.2"/>
+  <g transform="translate(618,4)">
+    <polygon points="0,0 174,0 182,8 182,46 8,46 0,38" fill="#04090e" stroke="#38bdf8" stroke-width="1.2"/>
     <rect x="0" y="0" width="6" height="38" fill="#38bdf8"/>
-    <circle cx="170" cy="12" r="3" fill="#38bdf8" class="b4"/>
-    <text x="16" y="17" fill="#38bdf8" opacity="0.75" class="lbl">ARCHITECTURE</text>
-    <text x="16" y="36" fill="#38bdf8" font-size="14" class="mono">PURE HTML / SVG</text>
+    <circle cx="168" cy="12" r="3" fill="#38bdf8" class="b4"/>
+    <text x="15" y="17" fill="#38bdf8" opacity="0.75" class="lbl">ARCHITECTURE</text>
+    <text x="15" y="36" fill="#38bdf8" font-size="12.5" class="mono">PURE HTML / SVG</text>
   </g>
 
   <!-- Module 5: SYNC RATIO -->
-  <g transform="translate(806,4)">
-    <polygon points="0,0 146,0 154,8 154,46 8,46 0,38" fill="#0c0805" stroke="#ff8c14" stroke-width="1.2"/>
+  <g transform="translate(808,4)">
+    <polygon points="0,0 144,0 152,8 152,46 8,46 0,38" fill="#0c0805" stroke="#ff8c14" stroke-width="1.2"/>
     <rect x="0" y="0" width="6" height="38" fill="#ff8c14"/>
-    <text x="16" y="17" fill="#ff8c14" opacity="0.75" class="lbl">SYNCHRO RATE</text>
-    <text x="16" y="36" fill="#5ef2a0" font-size="14" class="mono">SYNC 98.1%</text>
+    <text x="15" y="17" fill="#ff8c14" opacity="0.75" class="lbl">SYNCHRO RATE</text>
+    <text x="15" y="36" fill="#5ef2a0" font-size="12.5" class="mono">SYNC 98.1%</text>
   </g>
 
   <rect width="960" height="54" fill="url(#scan)" pointer-events="none"/>

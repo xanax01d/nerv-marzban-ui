@@ -12,8 +12,8 @@
   <polygon points="0,0 946,0 960,14 960,44 0,44" fill="#0b0806" stroke="#38bdf8" stroke-opacity="0.65" stroke-width="1.2"/>
   <polygon points="0,0 58,0 46,44 0,44" fill="#38bdf8"/>
   <text x="24" y="30" text-anchor="middle" fill="#050403" font-size="22" class="h">04</text>
-  <text x="68" y="29" fill="#38bdf8" font-size="21" class="h">ARCHITECTURE & FILE MAP</text>
-  <text x="360" y="27" fill="#ff8c14" opacity="0.72" font-size="11" class="m">経路構造 // UMBILICAL TOPOLOGY</text>
+  <text x="68" y="29" fill="#38bdf8" font-size="21" class="h">ARCHITECTURE &amp; FILE MAP</text>
+  <text x="366" y="27" fill="#ff8c14" opacity="0.72" font-size="11" class="m">経路構造 // UMBILICAL TOPOLOGY</text>
   <rect x="822" y="11" width="118" height="22" fill="#050403" stroke="#38bdf8" stroke-opacity="0.7" stroke-width="1"/>
   <text x="881" y="26" text-anchor="middle" fill="#38bdf8" font-size="10" class="m">PORT :443</text>
   <rect width="960" height="44" fill="url(#sc)" pointer-events="none"/>
