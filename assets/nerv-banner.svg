@@ -21,19 +21,23 @@
       <feGaussianBlur stdDeviation="2" result="b"/>
       <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
+    <clipPath id="nervDiagClip">
+      <polygon points="0,18 25.8,17.6 86.8,81.2 86.8,92 0,92"/>
+    </clipPath>
+    <clipPath id="panelClip">
+      <rect x="612" y="24" width="324" height="182"/>
+    </clipPath>
+    <path id="nervArcB" d="M 11,76 Q 48,103 87,82"/>
     <style>
       .t { font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-weight: 700; letter-spacing: 0.14em; }
       .h { font-family: 'Arial Narrow', 'Impact', sans-serif; font-weight: 900; letter-spacing: 0.06em; }
-      .nerv-font { font-family: 'Times New Roman', Georgia, serif; font-weight: 900; letter-spacing: -0.04em; }
+      .nerv-serif { font-family: 'Times New Roman', Georgia, serif; font-weight: 900; }
       @keyframes blinkSlow { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0.25; } }
       @keyframes sweep { 0% { transform: translateX(-280px); opacity: 0; } 20% { opacity: 0.35; } 80% { opacity: 0.35; } 100% { transform: translateX(300px); opacity: 0; } }
       .b1 { animation: blinkSlow 1.4s infinite; }
       .b2 { animation: blinkSlow 2.1s infinite 0.4s; }
       .sw { animation: sweep 3.6s linear infinite; }
     </style>
-    <clipPath id="panelClip">
-      <rect x="612" y="24" width="324" height="182"/>
-    </clipPath>
   </defs>
 
   <!-- Base background -->
@@ -43,18 +47,19 @@
   <rect x="0" y="222" width="960" height="8" fill="url(#hazB)"/>
   <rect x="1" y="8" width="958" height="214" fill="none" stroke="#ff8c14" stroke-opacity="0.45" stroke-width="1.2"/>
 
-  <!-- Left NERV Emblem (Half Fig Leaf + NERV wordmark) -->
-  <g transform="translate(24,36)" filter="url(#glowRed)">
-    <!-- Half fig leaf silhouette -->
-    <path d="M 10,82 C 8,66 16,58 24,55 C 14,44 15,28 28,22 C 26,12 36,4 48,8 C 52,2 64,4 66,14 C 54,22 46,34 45,50 L 36,44 L 44,58 C 44,68 48,76 54,82 Z" fill="#ef2318"/>
-    <!-- Leaf cut veins -->
-    <path d="M 38,22 L 46,36 M 24,34 L 42,46 M 22,58 L 40,66" stroke="#050403" stroke-width="2.2" stroke-linecap="round"/>
-    <!-- NERV Bold Serif Typography -->
-    <text x="42" y="79" fill="#ef2318" font-size="38" class="nerv-font" transform="scale(1.06,1)">NERV</text>
-    <!-- Bottom arc & diagonal slash -->
-    <path d="M 8,88 Q 76,102 146,84" fill="none" stroke="#ef2318" stroke-width="2.2"/>
-    <line x1="8" y1="88" x2="146" y2="88" stroke="#ef2318" stroke-width="0.9" stroke-opacity="0.5"/>
-    <text x="77" y="106" text-anchor="middle" fill="#ef2318" font-size="7.2" class="t" opacity="0.9">SPECIAL AGENCY</text>
+  <!-- Left Exact NERV Emblem (scaled 1.5x from 100x100 canonical space) -->
+  <g transform="translate(22,38) scale(1.52)" filter="url(#glowRed)">
+    <!-- Exact fig leaf silhouette above diagonal -->
+    <path d="M 25.8,17.6 L 27.7,14.9 C 30,19 34,25.5 38.3,27.1 C 41.5,27.4 43.8,24.5 45.2,17.5 C 46.2,11.5 48.2,8.4 53.2,7.4 C 58.5,6.1 65.5,5.7 70.2,5.9 C 73.2,6.4 73.4,9.5 70.7,12.2 C 74.5,14.2 81.5,15.8 85.6,20.2 C 89.2,23.6 90.8,26.2 89.4,28.2 C 85.2,31.2 78.5,33.2 71.8,34.6 C 77.5,36.8 81.2,40.5 82.4,47.3 C 84.2,53.5 85.6,58.5 86.2,66.5 L 86.8,81.2 Z" fill="#ef2318"/>
+    <!-- NE / RV clipped cleanly by the diagonal -->
+    <g clip-path="url(#nervDiagClip)">
+      <text x="10.5" y="54.5" fill="#ef2318" font-size="31" letter-spacing="-1" class="nerv-serif">NE</text>
+      <text x="37.5" y="79.5" fill="#ef2318" font-size="31" letter-spacing="-1" class="nerv-serif">RV</text>
+    </g>
+    <!-- Curved motto along the bottom arc -->
+    <text fill="#ef2318" font-size="5.6" font-family="'Arial Narrow', Impact, sans-serif" font-weight="800" letter-spacing="0.25">
+      <textPath href="#nervArcB" startOffset="50%" text-anchor="middle">GOD'S IN HIS HEAVEN, ALL'S RIGHT WITH THE WORLD.</textPath>
+    </text>
   </g>
 
   <!-- Center Hero Title -->
@@ -82,20 +87,16 @@
   <g>
     <rect x="612" y="24" width="324" height="182" fill="#090504" stroke="#ef2318" stroke-width="1.4"/>
     <rect x="612" y="24" width="324" height="182" fill="url(#hexB)" clip-path="url(#panelClip)"/>
-    <!-- Sweep beam -->
     <rect x="612" y="24" width="70" height="182" fill="#ef2318" opacity="0.08" clip-path="url(#panelClip)" class="sw"/>
 
-    <!-- Header bar -->
     <rect x="612" y="24" width="324" height="24" fill="#1b0504"/>
     <line x1="612" y1="48" x2="936" y2="48" stroke="#ef2318" stroke-width="1"/>
     <text x="624" y="40" fill="#ef2318" font-size="11" class="t">活動限界まで // LIMIT</text>
     <rect x="854" y="29" width="72" height="14" fill="#ef2318"/>
     <text x="890" y="39" text-anchor="middle" fill="#050403" font-size="9" class="t">INTERNAL</text>
 
-    <!-- 7-Segment style digital readout -->
     <text x="774" y="114" text-anchor="middle" fill="#ef2318" font-size="58" class="h" filter="url(#glowRed)" transform="skewX(-8) translate(16,0)">23:59:48:17</text>
 
-    <!-- Power mode bars -->
     <g transform="translate(626,134)">
       <rect width="54" height="18" fill="#0d0705" stroke="#ff8c14" stroke-opacity="0.35"/>
       <text x="27" y="12" text-anchor="middle" fill="#ff8c14" opacity="0.45" font-size="8.5" class="t">STOP</text>
@@ -109,7 +110,6 @@
       <text x="270" y="12" text-anchor="middle" fill="#ef2318" font-size="8.5" class="t">DANGER</text>
     </g>
 
-    <!-- Bottom telemetry strip inside clock -->
     <line x1="626" y1="164" x2="922" y2="164" stroke="#ef2318" stroke-opacity="0.35"/>
     <text x="626" y="182" fill="#ff8c14" opacity="0.8" font-size="9.5" class="t">主電源供給システム</text>
     <text x="922" y="182" text-anchor="end" fill="#5ef2a0" font-size="9.5" class="t">EXTERNAL // A.T. FIELD ON</text>
