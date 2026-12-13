@@ -335,6 +335,16 @@
       align-items: stretch;
     }
     @media (max-width: 780px) { .grid-2 { grid-template-columns: 1fr; } }
+    @media (max-width: 520px) {
+      .alert-btn { font-size: 0.72rem; padding: 0.28rem 0.52rem; letter-spacing: 0.03em; }
+      .brand-jp { white-space: nowrap; font-size: 1.2rem; }
+      .status-pill { white-space: nowrap; font-size: 0.78rem; padding: 0.25rem 0.55rem; }
+      .clk-txt { white-space: nowrap; font-size: 0.82rem !important; }
+      .clock-inner-grid { grid-template-columns: 1fr !important; gap: 0.55rem !important; }
+      .pwr-col { display: grid !important; grid-template-columns: 1fr 1fr 1fr !important; gap: 0.35rem !important; }
+      .tempo-item { font-size: 0.66rem; }
+    }
+
 
     .eva-box {
       border: 1px solid var(--amber-bright);
@@ -770,7 +780,7 @@
       <!-- 7-Segment SVG Clock (Exact EVA-UI Layout) -->
       <div class="eva-box red-frame" style="border-width:2px;display:flex;flex-direction:column;">
         <div class="clock-top-bar" style="height:8px;background:#ff2a1a;width:100%;"></div>
-        <div style="flex:1;padding:0.45rem 0.8rem 0.55rem;display:grid;grid-template-columns:1fr 122px;gap:0.75rem;align-items:stretch;">
+        <div class="clock-inner-grid" style="flex:1;padding:0.45rem 0.8rem 0.55rem;display:grid;grid-template-columns:1fr 122px;gap:0.75rem;align-items:stretch;">
           <div style="display:flex;flex-direction:column;justify-content:space-between;gap:0.35rem;min-width:0;">
             <div style="display:flex;align-items:baseline;gap:0.85rem;">
               <span class="jp clk-txt" style="font-size:1rem;">活動限界まで</span>
@@ -786,7 +796,7 @@
             </div>
           </div>
 
-          <div style="display:flex;flex-direction:column;justify-content:center;gap:0.2rem;">
+          <div class="pwr-col" style="display:flex;flex-direction:column;justify-content:center;gap:0.2rem;">
             <div id="pwr-internal" onclick="setPowerSource('internal')" style="cursor:pointer;border:1.5px solid var(--clk);display:grid;grid-template-columns:1fr 30px;overflow:hidden;">
               <div style="padding:0.12rem 0.4rem;display:flex;flex-direction:column;justify-content:center;">
                 <div class="jp clk-txt" style="font-size:0.88rem;line-height:1;">内部</div>
