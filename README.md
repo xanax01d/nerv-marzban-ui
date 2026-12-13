@@ -1,74 +1,69 @@
-<div align="center">
+<p align="center">
+  <img src="assets/nerv-banner.svg" alt="NERV MARZBAN UI Banner" width="100%">
+</p>
 
-# 特務機関 // NERV MARZBAN UI
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/LICENSE-MIT-ff8c14?style=for-the-badge&labelColor=050403" alt="MIT License"></a>
+  <a href="https://github.com/Gozargah/Marzban"><img src="https://img.shields.io/badge/MARZBAN-TEMPLATE-ef2318?style=for-the-badge&labelColor=050403" alt="Marzban"></a>
+  <img src="https://img.shields.io/badge/THEMES-ORIGINAL_%7C_MODERN_%7C_MONO-5ef2a0?style=for-the-badge&labelColor=050403" alt="Themes">
+  <img src="https://img.shields.io/badge/STACK-PURE_HTML%2FCSS%2FJS-38bdf8?style=for-the-badge&labelColor=050403" alt="Zero Build">
+</p>
 
-**Neon Genesis Evangelion (NERV / MAGI) control-room templates for [Marzban](https://github.com/Gozargah/Marzban) & decoy relays.**
+> [!IMPORTANT]
+> **CLASSIFIED // MAGI-01 INTERFACE:** Drop-in **Neon Genesis Evangelion** subscription terminal for [Marzban](https://github.com/Gozargah/Marzban) and an animated `EMERGENCY` → `A.T. FIELD` decoy relay page for Nginx / [`tproxy-server`](https://github.com/telegramdesktop/tproxy-server). Zero build steps, single-file templates, dynamic cluster & user telemetry.
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-f59e0b.svg?style=flat-square)](LICENSE)
-[![Marzban](https://img.shields.io/badge/Marzban-Subscription_UI-ef2318.svg?style=flat-square)](https://github.com/Gozargah/Marzban)
-[![Themes](https://img.shields.io/badge/Themes-Original_%7C_Modern_%7C_Mono-5ef2a0.svg?style=flat-square)](#features)
-[![Zero Build](https://img.shields.io/badge/Build-Pure_HTML%2FCSS%2FJS-38bdf8.svg?style=flat-square)](#quick-install)
+<p align="center"><img src="assets/nerv-divider.svg" width="100%" alt="divider"></p>
 
-</div>
+## `01` // VISUAL TELEMETRY (`PREVIEW`)
 
----
+### `SUBSCRIPTION TERMINAL` — `subscription/index.html`
 
-## Preview
-
-| Desktop (`1440×900`) | Mobile |
+| DESKTOP (`1440×900`) | MOBILE (`390×844`) |
 | :---: | :---: |
 | <img src="assets/desktop-preview.png" alt="Desktop Subscription Preview" width="600"> | <img src="assets/mobile-preview.png" alt="Mobile Subscription Preview" width="220"> |
 
-### Decoy Page (`EMERGENCY` Overlay → `A.T. FIELD` Relay)
+### `DECOY RELAY` — `decoy/index.html` (`EMERGENCY` → `ACKNOWLEDGE`)
 
-| Desktop (`1440×900`) | Mobile |
+| DESKTOP (`1440×900`) | MOBILE (`390×844`) |
 | :---: | :---: |
 | <img src="assets/decoy-preview.png" alt="EMERGENCY Decoy Desktop Preview" width="600"> | <img src="assets/decoy-mobile-preview.png" alt="EMERGENCY Decoy Mobile Preview" width="220"> |
 
 <p align="center">
-  <em>After clicking <code>ACKNOWLEDGE</code>:</em>
+  <sub><b>POST-ACKNOWLEDGE STATE — A.T. FIELD MONITOR</b></sub>
 </p>
 
-| Desktop (`1440×900`) | Mobile |
+| DESKTOP (`1440×900`) | MOBILE (`390×844`) |
 | :---: | :---: |
 | <img src="assets/decoy-relay-preview.png" alt="A.T. Field Relay Desktop Preview" width="600"> | <img src="assets/decoy-relay-mobile-preview.png" alt="A.T. Field Relay Mobile Preview" width="220"> |
 
----
+<p align="center"><img src="assets/nerv-divider.svg" width="100%" alt="divider"></p>
 
-## Features
+## `02` // SYSTEM MODULES (`FEATURES`)
 
-| Module | Description |
-| :--- | :--- |
-| **Themes (`ORIGINAL` / `MODERN` / `MONO`)** | Switchable in header and persisted in `localStorage` |
-| **CRT Monitor FX** | Authentic dark scanlines, RGB aperture grille & vignette |
-| **7-Segment SVG Timer (`活動限界まで`)** | Live countdown / UTC clock with `INTERNAL` (red) & `EXTERNAL` (yellow-green gradient) power states + speed controls (`STOP`, `SLOW`, `NORMAL`, `RACING`, `DANGER`) |
-| **Tactical Alert Bar** | `STANDBY`, `PATTERN BLUE`, `CRITICAL`, `BERSERK 400%` modes |
-| **Phase Harmonics (`同調波形`)** | 12-trace phase-shifted sine waves with spectral palette & phase ellipses |
-| **A.T. Field Monitor (`絶対領域`)** | Animated hexagonal field, QR code, copyable sub URL & 1-click app imports |
-| **Synapse Connectors (`神経接続`)** | Individual channel list with sweep animation & one-click copy |
-| **Triad Consensus (`三層決議`)** | Interactive `MELCHIOR·1` / `BALTHASAR·2` / `CASPER·3` diagram with animated bus packets |
-| **Dynamic Cluster Detection** | Automatically parses `user.username`, host, port, and cluster name from `subscription_url` and link remarks |
-| **Decoy Page (`decoy/index.html`)** | Random-reveal pulsing `EMERGENCY` hex grid that transitions to `A.T. FIELD MONITOR` on `ACKNOWLEDGE` |
+| MODULE | CODE | TELEMETRY & BEHAVIOR |
+| :--- | :--- | :--- |
+| **Switchable Themes** | `ORIGINAL / MODERN / MONO` | Instant theme switch in header, persisted in `localStorage` |
+| **CRT Phosphor FX** | `SCANLINES + RGB GRILLE` | Dark scanline mask, subtle RGB aperture grille & curved tube vignette |
+| **7-Segment SVG Clock** | `活動限界まで` | Skewed bold 7-segment display with centiseconds + `INTERNAL` (red) / `EXTERNAL` (yellow-green gradient) |
+| **Tempo & Alert Controls** | `STANDBY → BERSERK 400%` | `STOP` pauses all animations; `SLOW` / `NORMAL` / `RACING` / `DANGER` control live speed & `SYNC` ratio |
+| **Phase Harmonics** | `同調波形` | 12 phase-shifted spectral sine traces, phase ellipses & `-5..+5` calibration scale |
+| **A.T. Field Monitor** | `絶対領域` | Animated hexagonal field, QR code, copyable link & 1-click imports (`Happ`, `v2rayNG`, `Hiddify`, `Streisand`, `Shadowrocket`, `Clash`) |
+| **Synapse Connectors** | `神経接続` | Channel list (`CH-01..CH-N`) with sweeping signal pulse & one-click copy |
+| **Triad Consensus** | `三層決議` | Interactive `MELCHIOR·1` / `BALTHASAR·2` / `CASPER·3` diagram with animated bus packets |
+| **Dynamic Cluster Parsing** | `AUTO-DETECT` | Extracts unit name, host, port & cluster code from Jinja2 `user` object and link remarks |
+| **Emergency Decoy** | `非常事態` | Random-order hex grid reveal + neon red pulse → `ACKNOWLEDGE` reveals the relay panel |
 
-### Supported Clients (1-Click Import)
-- **Happ** (`happ://add/...`)
-- **v2rayNG** (`v2rayng://install-config?url=...`)
-- **Hiddify** (`hiddify://import/...`)
-- **Streisand** (`streisand://import/...`)
-- **Shadowrocket** (`sub://...`)
-- **Clash / Mihomo** (`clash://install-config?url=...`)
+<p align="center"><img src="assets/nerv-divider.svg" width="100%" alt="divider"></p>
 
----
+## `03` // UMBILICAL DEPLOYMENT (`QUICK INSTALL`)
 
-## Quick Install
-
-### 1. Marzban Subscription Page
+### A. Marzban Subscription Terminal
 ```bash
 mkdir -p /var/lib/marzban/templates/subscription
 curl -sL https://raw.githubusercontent.com/xanax01d/nerv-marzban-ui/main/subscription/index.html \
   -o /var/lib/marzban/templates/subscription/index.html
 ```
-Add to `/opt/marzban/.env`:
+Enable custom templates in `/opt/marzban/.env`:
 ```env
 CUSTOM_TEMPLATES_DIRECTORY="/var/lib/marzban/templates/"
 SUBSCRIPTION_PAGE_TEMPLATE="subscription/index.html"
@@ -78,21 +73,40 @@ Restart Marzban:
 docker restart marzban-marzban-1
 ```
 
-### 2. Decoy Page (Nginx / `tproxy-server`)
+### B. Decoy Relay Page (`Nginx` / `tproxy-server`)
 ```bash
 curl -sL https://raw.githubusercontent.com/xanax01d/nerv-marzban-ui/main/decoy/index.html \
   -o /var/www/html/index.html
 ```
-*(If served via [`tproxy-server`](https://github.com/telegramdesktop/tproxy-server), restart `tproxy-server.service` after updating `public_dir`.)*
+> [!TIP]
+> If served via [`telegramdesktop/tproxy-server`](https://github.com/telegramdesktop/tproxy-server) (`public_dir`), run `systemctl restart tproxy-server` after replacing `index.html` since static files are cached on startup.
 
----
+<p align="center"><img src="assets/nerv-divider.svg" width="100%" alt="divider"></p>
 
-## Credits & References
+## `04` // FILE MAP
+
+```text
+nerv-marzban-ui/
+├── subscription/
+│   └── index.html        # Marzban Jinja2 subscription UI (NERV / EVA-UI)
+├── decoy/
+│   └── index.html        # EMERGENCY hex overlay + A.T. Field relay decoy
+├── assets/
+│   ├── nerv-banner.svg   # Header SVG banner
+│   ├── nerv-divider.svg  # Hazard stripe divider
+│   └── *-preview.png     # Desktop & mobile screenshots
+├── LICENSE               # MIT License
+└── README.md
+```
+
+<p align="center"><img src="assets/nerv-divider.svg" width="100%" alt="divider"></p>
+
+## `05` // REFERENCES & LICENSE
+
 - **UI Inspiration & Design System:** [EVA-UI](https://www.ff.bio/ui/evangelion) by Soham Waychal (`ff.bio`)
-- **VPN Panel:** [Marzban](https://github.com/Gozargah/Marzban)
+- **VPN Panel:** [Gozargah/Marzban](https://github.com/Gozargah/Marzban)
 - **Telegram WEB Proxy Relay:** [telegramdesktop/tproxy-server](https://github.com/telegramdesktop/tproxy-server)
-- **QR Code Generation:** [QRCode.js](https://github.com/davidshimjs/qrcodejs)
+- **QR Code Generator:** [QRCode.js](https://github.com/davidshimjs/qrcodejs)
 - **Typography:** [Google Fonts](https://fonts.google.com/) (`Shippori Mincho`, `Barlow Condensed`, `League Gothic`, `Share Tech Mono`)
 
-## License
-Distributed under the [MIT License](LICENSE).
+Licensed under the [MIT License](LICENSE).

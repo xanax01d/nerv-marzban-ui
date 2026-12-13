@@ -1,0 +1,11 @@
+<svg viewBox="0 0 960 12" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <pattern id="divhaz" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <rect width="8" height="16" fill="#d97706"/>
+      <rect x="8" width="8" height="16" fill="#070707"/>
+    </pattern>
+  </defs>
+  <rect width="960" height="12" fill="url(#divhaz)"/>
+  <line x1="0" y1="0.5" x2="960" y2="0.5" stroke="#ff8c14" stroke-width="1"/>
+  <line x1="0" y1="11.5" x2="960" y2="11.5" stroke="#ff8c14" stroke-width="1"/>
+</svg>
