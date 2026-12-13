@@ -30,3 +30,14 @@ Custom **Neon Genesis Evangelion (NERV / MAGI)** themed subscription page for [M
 
 ### Decoy Page (Nginx / `tproxy-server`)
 Copy `decoy/index.html` to `/var/www/html/index.html` (and restart `tproxy-server` if used as `public_dir`).
+
+## Credits & References
+- **UI Inspiration & Design System:** [EVA-UI](https://www.ff.bio/ui/evangelion) by Soham Waychal (`ff.bio`)
+- **VPN Panel:** [Marzban](https://github.com/Gozargah/Marzban)
+- **Telegram WEB Proxy Relay:** [telegramdesktop/tproxy-server](https://github.com/telegramdesktop/tproxy-server)
+- **QR Code Generation:** [QRCode.js](https://github.com/davidshimjs/qrcodejs)
+- **Typography:** [Google Fonts](https://fonts.google.com/) (`Shippori Mincho`, `Barlow Condensed`, `League Gothic`, `Share Tech Mono`)
+
+## License
+Distributed under the [MIT License](LICENSE).
+
