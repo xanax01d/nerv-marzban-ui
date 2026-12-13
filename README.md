@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/nerv-status-bar.svg" alt="NERV Status Modules" width="100%">
+  <img src="assets/nerv-status-bar-v2.svg" alt="NERV Status Modules" width="100%">
 </p>
 
 > [!IMPORTANT]
@@ -37,9 +37,9 @@
 
 <p align="center"><img src="assets/nerv-sec-02.svg" alt="02 // SYSTEM MODULES" width="100%"></p>
 
-<p align="center"><img src="assets/nerv-magi-consensus.svg" alt="MAGI Triad Consensus and Phase Harmonics" width="100%"></p>
+<p align="center"><img src="assets/nerv-magi-v2.svg" alt="MAGI Triad Consensus and Phase Harmonics" width="100%"></p>
 
-<p align="center"><img src="assets/nerv-themes.svg" alt="ORIGINAL / MODERN / MONO Themes" width="100%"></p>
+<p align="center"><img src="assets/nerv-themes-v2.svg" alt="ORIGINAL / MODERN / MONO Themes" width="100%"></p>
 
 | MODULE | CODE | TELEMETRY & BEHAVIOR |
 | :--- | :--- | :--- |
@@ -84,7 +84,7 @@ curl -sL https://raw.githubusercontent.com/xanax01d/nerv-marzban-ui/main/decoy/i
 
 <p align="center"><img src="assets/nerv-divider.svg" width="100%" alt="divider"></p>
 
-<p align="center"><img src="assets/nerv-sec-04.svg" alt="04 // ARCHITECTURE &amp; FILE MAP" width="100%"></p>
+<p align="center"><img src="assets/nerv-sec-04-v2.svg" alt="04 // ARCHITECTURE &amp; FILE MAP" width="100%"></p>
 
 <p align="center"><img src="assets/nerv-architecture.svg" alt="NERV Umbilical Routing Architecture" width="100%"></p>
 
@@ -110,7 +110,7 @@ nerv-marzban-ui/
 
 <p align="center"><img src="assets/nerv-divider.svg" width="100%" alt="divider"></p>
 
-<p align="center"><img src="assets/nerv-sec-05.svg" alt="05 // REFERENCES &amp; LICENSE" width="100%"></p>
+<p align="center"><img src="assets/nerv-sec-05-v2.svg" alt="05 // REFERENCES &amp; LICENSE" width="100%"></p>
 
 - **UI Inspiration & Design System:** [EVA-UI](https://www.ff.bio/ui/evangelion) by Soham Waychal (`ff.bio`)
 - **VPN Panel:** [Gozargah/Marzban](https://github.com/Gozargah/Marzban)
