@@ -19,11 +19,19 @@
 | :---: | :---: |
 | <img src="assets/desktop-preview.png" alt="Desktop Subscription Preview" width="600"> | <img src="assets/mobile-preview.png" alt="Mobile Subscription Preview" width="220"> |
 
-### Decoy Page (`EMERGENCY` Overlay)
+### Decoy Page (`EMERGENCY` Overlay → `A.T. FIELD` Relay)
 
 | Desktop (`1440×900`) | Mobile |
 | :---: | :---: |
 | <img src="assets/decoy-preview.png" alt="EMERGENCY Decoy Desktop Preview" width="600"> | <img src="assets/decoy-mobile-preview.png" alt="EMERGENCY Decoy Mobile Preview" width="220"> |
+
+<p align="center">
+  <em>After clicking <code>ACKNOWLEDGE</code>:</em>
+</p>
+
+| Desktop (`1440×900`) | Mobile |
+| :---: | :---: |
+| <img src="assets/decoy-relay-preview.png" alt="A.T. Field Relay Desktop Preview" width="600"> | <img src="assets/decoy-relay-mobile-preview.png" alt="A.T. Field Relay Mobile Preview" width="220"> |
 
 ---
 
