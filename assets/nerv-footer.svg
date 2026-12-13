@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 96" width="100%" height="96">
+  <defs>
+    <pattern id="hazF" width="20" height="20" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="10" height="20" fill="#ff8c14" opacity="0.82"/>
+      <rect x="10" width="10" height="20" fill="#050403"/>
+    </pattern>
+    <pattern id="scanF" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="2" fill="#000000" opacity="0.35"/>
+    </pattern>
+    <style>
+      .t { font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-weight: 700; letter-spacing: 0.14em; }
+      .h { font-family: 'Arial Narrow', 'Impact', sans-serif; font-weight: 900; letter-spacing: 0.12em; }
+      @keyframes rec { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0.25; } }
+      .pulse { animation: rec 1.3s infinite; }
+    </style>
+  </defs>
+
+  <rect width="960" height="96" fill="#050403"/>
+  <rect x="0" y="0" width="960" height="7" fill="url(#hazF)"/>
+  <rect x="0" y="89" width="960" height="7" fill="url(#hazF)"/>
+  <rect x="1" y="7" width="958" height="82" fill="none" stroke="#ff8c14" stroke-opacity="0.4" stroke-width="1"/>
+
+  <!-- Left red emergency glyph -->
+  <g transform="translate(24,24)">
+    <polygon points="20,2 38,34 2,34" fill="none" stroke="#ef2318" stroke-width="2" class="pulse"/>
+    <polygon points="20,10 30,29 10,29" fill="#ef2318" opacity="0.9"/>
+  </g>
+
+  <!-- Center slogan -->
+  <text x="480" y="42" text-anchor="middle" fill="#ff8c14" font-size="20" class="h">GOD'S IN HIS HEAVEN. ALL'S RIGHT WITH THE WORLD.</text>
+  <text x="480" y="66" text-anchor="middle" fill="#ff8c14" opacity="0.72" font-size="11" class="t">SPECIAL AGENCY NERV // MAGI-01 · MELCHIOR · BALTHASAR · CASPER // ALL SYSTEMS NOMINAL</text>
+
+  <!-- Right status blocks -->
+  <g transform="translate(866,24)">
+    <rect width="70" height="16" fill="#040d08" stroke="#5ef2a0" stroke-width="1"/>
+    <text x="35" y="11" text-anchor="middle" fill="#5ef2a0" font-size="9" class="t">ONLINE</text>
+    <rect y="22" width="70" height="16" fill="#140804" stroke="#ef2318" stroke-width="1"/>
+    <text x="35" y="33" text-anchor="middle" fill="#ef2318" font-size="9" class="t">PATTERN</text>
+  </g>
+
+  <rect width="960" height="96" fill="url(#scanF)" pointer-events="none"/>
+</svg>

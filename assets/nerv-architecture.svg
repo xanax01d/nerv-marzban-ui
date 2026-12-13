@@ -1,0 +1,97 @@
+<svg viewBox="0 0 960 320" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(255,140,20,0.08)" stroke-width="1"/>
+    </pattern>
+    <pattern id="scan2" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="2" fill="rgba(0,0,0,0.28)"/>
+    </pattern>
+  </defs>
+
+  <rect width="960" height="320" fill="#040302"/>
+  <rect width="960" height="320" fill="url(#grid)"/>
+  <rect x="2" y="2" width="956" height="316" fill="none" stroke="#ff8c14" stroke-width="1.8"/>
+
+  <!-- Header -->
+  <rect x="2" y="2" width="956" height="28" fill="rgba(255,140,20,0.08)"/>
+  <line x1="2" y1="30" x2="958" y2="30" stroke="rgba(255,140,20,0.45)" stroke-width="1"/>
+  <text x="16" y="20" fill="#ff9d4c" font-family="monospace" font-weight="700" font-size="12" letter-spacing="1.5">UMBILICAL ROUTING ARCHITECTURE // 経路図</text>
+  <text x="942" y="20" text-anchor="end" fill="#5ef2a0" font-family="monospace" font-weight="700" font-size="11.5">MAGI 3/3 VERIFIED</text>
+
+  <!-- Connection Buses -->
+  <!-- Client -> Port 443 -->
+  <line x1="210" y1="165" x2="290" y2="165" stroke="#ff8c14" stroke-width="4"/>
+  <rect x="244" y="160" width="10" height="10" fill="#ff9d4c"/>
+
+  <!-- Port 443 -> Branch 1 (Top: Marzban /subscription) -->
+  <path d="M 455 140 L 505 140 L 535 82 L 590 82" fill="none" stroke="#38bdf8" stroke-width="3"/>
+  <line x1="770" y1="82" x2="815" y2="82" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="5,4"/>
+  <rect x="558" y="77" width="9" height="9" fill="#38bdf8"/>
+
+  <!-- Port 443 -> Branch 2 (Middle: VPN Xray Core) -->
+  <line x1="455" y1="165" x2="590" y2="165" stroke="#5ef2a0" stroke-width="3"/>
+  <line x1="770" y1="165" x2="815" y2="165" stroke="#5ef2a0" stroke-width="2.5" stroke-dasharray="5,4"/>
+  <rect x="520" y="160" width="9" height="9" fill="#5ef2a0"/>
+
+  <!-- Port 443 -> Branch 3 (Bottom: Decoy / EMERGENCY) -->
+  <path d="M 455 190 L 505 190 L 535 248 L 590 248" fill="none" stroke="#ef2318" stroke-width="3"/>
+  <line x1="770" y1="248" x2="815" y2="248" stroke="#ef2318" stroke-width="2.5" stroke-dasharray="5,4"/>
+  <rect x="558" y="243" width="9" height="9" fill="#ef2318"/>
+
+  <!-- Node 1: CLIENT UNIT -->
+  <g transform="translate(30, 122)">
+    <rect width="180" height="86" fill="#070504" stroke="#ff8c14" stroke-width="2"/>
+    <rect width="180" height="20" fill="rgba(255,140,20,0.14)"/>
+    <text x="10" y="14" fill="#ff9d4c" font-family="monospace" font-weight="700" font-size="11">EXTERNAL UNIT</text>
+    <text x="90" y="46" text-anchor="middle" fill="#fef3c7" font-family="Impact, sans-serif" font-size="20" letter-spacing="1">CLIENT / BROWSER</text>
+    <text x="90" y="66" text-anchor="middle" fill="#d97706" font-family="monospace" font-size="10.5">HAPP · HIDDIFY · WEB</text>
+  </g>
+
+  <!-- Node 2: NGINX :443 SNI ROUTER -->
+  <g transform="translate(290, 110)">
+    <polygon points="0,0 145,0 165,20 165,110 0,110" fill="#090705" stroke="#ff9d4c" stroke-width="2"/>
+    <rect width="145" height="20" fill="#ff8c14"/>
+    <text x="10" y="14" fill="#000" font-family="monospace" font-weight="700" font-size="11">PORT 443 // SNI</text>
+    <text x="82" y="50" text-anchor="middle" fill="#ff9d4c" font-family="Impact, sans-serif" font-size="22" letter-spacing="1">NGINX STREAM</text>
+    <text x="82" y="70" text-anchor="middle" fill="#fed7aa" font-family="monospace" font-size="10.5">SSL_PREREAD MULTIPLEX</text>
+    <text x="82" y="92" text-anchor="middle" fill="#5ef2a0" font-family="monospace" font-size="10">ZERO-LEAK ROUTING</text>
+  </g>
+
+  <!-- Branch 1: MARZBAN SUBSCRIPTION -->
+  <g transform="translate(590, 48)">
+    <rect width="180" height="68" fill="#05090d" stroke="#38bdf8" stroke-width="1.8"/>
+    <rect width="180" height="18" fill="rgba(56,189,248,0.16)"/>
+    <text x="10" y="13" fill="#38bdf8" font-family="monospace" font-weight="700" font-size="10.5">PATH: /sub/*</text>
+    <text x="90" y="39" text-anchor="middle" fill="#e0f2fe" font-family="Impact, sans-serif" font-size="18" letter-spacing="1">MARZBAN UI</text>
+    <text x="90" y="56" text-anchor="middle" fill="#38bdf8" font-family="monospace" font-size="10">subscription/index.html</text>
+  </g>
+  <rect x="815" y="60" width="118" height="44" fill="#04080c" stroke="#38bdf8" stroke-width="1.2"/>
+  <text x="874" y="80" text-anchor="middle" fill="#38bdf8" font-family="monospace" font-weight="700" font-size="11">NERV TERMINAL</text>
+  <text x="874" y="95" text-anchor="middle" fill="#bae6fd" font-family="monospace" font-size="9.5">QR + 1-CLICK</text>
+
+  <!-- Branch 2: XRAY CORE -->
+  <g transform="translate(590, 131)">
+    <rect width="180" height="68" fill="#040a07" stroke="#5ef2a0" stroke-width="1.8"/>
+    <rect width="180" height="18" fill="rgba(94,242,160,0.16)"/>
+    <text x="10" y="13" fill="#5ef2a0" font-family="monospace" font-weight="700" font-size="10.5">SNI: REALITY / TLS</text>
+    <text x="90" y="39" text-anchor="middle" fill="#ecfdf5" font-family="Impact, sans-serif" font-size="18" letter-spacing="1">XRAY-CORE</text>
+    <text x="90" y="56" text-anchor="middle" fill="#5ef2a0" font-family="monospace" font-size="10">VLESS · XHTTP · TROJAN</text>
+  </g>
+  <rect x="815" y="143" width="118" height="44" fill="#040a07" stroke="#5ef2a0" stroke-width="1.2"/>
+  <text x="874" y="163" text-anchor="middle" fill="#5ef2a0" font-family="monospace" font-weight="700" font-size="11">ENCRYPTED</text>
+  <text x="874" y="178" text-anchor="middle" fill="#a7f3d0" font-family="monospace" font-size="9.5">TUNNEL STREAM</text>
+
+  <!-- Branch 3: EMERGENCY DECOY -->
+  <g transform="translate(590, 214)">
+    <rect width="180" height="68" fill="#0d0303" stroke="#ef2318" stroke-width="1.8"/>
+    <rect width="180" height="18" fill="rgba(239,35,24,0.2)"/>
+    <text x="10" y="13" fill="#ff5b45" font-family="monospace" font-weight="700" font-size="10.5">PATH: / (DEFAULT)</text>
+    <text x="90" y="39" text-anchor="middle" fill="#ffe4e0" font-family="Impact, sans-serif" font-size="18" letter-spacing="1">DECOY / TPROXY</text>
+    <text x="90" y="56" text-anchor="middle" fill="#ff5b45" font-family="monospace" font-size="10">decoy/index.html</text>
+  </g>
+  <rect x="815" y="226" width="118" height="44" fill="#0d0303" stroke="#ef2318" stroke-width="1.2"/>
+  <text x="874" y="246" text-anchor="middle" fill="#ff4d3b" font-family="monospace" font-weight="700" font-size="11">非常事態</text>
+  <text x="874" y="261" text-anchor="middle" fill="#fca5a5" font-family="monospace" font-size="9.5">EMERGENCY → A.T.</text>
+
+  <rect width="960" height="320" fill="url(#scan2)"/>
+</svg>

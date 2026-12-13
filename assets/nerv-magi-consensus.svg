@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 220" width="100%" height="220">
+  <defs>
+    <pattern id="grid2" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#ff8c14" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+    <pattern id="scan2" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="2" fill="#000000" opacity="0.34"/>
+    </pattern>
+    <pattern id="magiStripes" width="6" height="6" patternUnits="userSpaceOnUse">
+      <rect width="6" height="3" fill="#000000" opacity="0.24"/>
+    </pattern>
+    <filter id="glowS" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="2" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <style>
+      .t { font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-weight: 700; letter-spacing: 0.12em; }
+      .h { font-family: 'Arial Narrow', 'Impact', sans-serif; font-weight: 900; letter-spacing: 0.08em; }
+      @keyframes pulseNode { 0%, 100% { opacity: 0.9; } 50% { opacity: 1; } }
+      @keyframes waveShift { 0% { transform: translateX(0); } 100% { transform: translateX(-160px); } }
+      @keyframes pktM { 0% { transform: translate(0, 0); opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { transform: translate(0, 26px); opacity: 0; } }
+      @keyframes pktB { 0% { transform: translate(0, 0); opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { transform: translate(34px, -24px); opacity: 0; } }
+      @keyframes pktC { 0% { transform: translate(0, 0); opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { transform: translate(-34px, -24px); opacity: 0; } }
+      .pm { animation: pktM 1.6s linear infinite; }
+      .pb { animation: pktB 1.6s linear infinite 0.5s; }
+      .pc { animation: pktC 1.6s linear infinite 1.0s; }
+      .w1 { animation: waveShift 3.2s linear infinite; }
+      .w2 { animation: waveShift 4.5s linear infinite; }
+      .w3 { animation: waveShift 2.4s linear infinite; }
+    </style>
+    <clipPath id="waveClip">
+      <rect x="436" y="42" width="504" height="158"/>
+    </clipPath>
+  </defs>
+
+  <rect width="960" height="220" fill="#050403"/>
+  <rect width="960" height="220" fill="url(#grid2)"/>
+  <rect x="1" y="1" width="958" height="218" fill="none" stroke="#ff8c14" stroke-opacity="0.45" stroke-width="1.5"/>
+
+  <!-- Left Panel: TRIAD CONSENSUS -->
+  <rect x="12" y="12" width="406" height="196" fill="#090705" stroke="#ff8c14" stroke-opacity="0.45" stroke-width="1"/>
+  <rect x="12" y="12" width="406" height="24" fill="#140c04"/>
+  <line x1="12" y1="36" x2="418" y2="36" stroke="#ff8c14" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="22" y="28" fill="#ff8c14" font-size="11" class="t">TRIAD CONSENSUS // 三層決議</text>
+  <text x="348" y="28" fill="#5ef2a0" font-size="10" class="t">QUORUM 3/3</text>
+
+  <!-- Bus connectors -->
+  <line x1="215" y1="92" x2="215" y2="112" stroke="#ff8c14" stroke-width="2" stroke-opacity="0.8"/>
+  <polyline points="154,158 176,158 190,136" fill="none" stroke="#ff8c14" stroke-width="2" stroke-opacity="0.8"/>
+  <polyline points="276,158 254,158 240,136" fill="none" stroke="#5ef2a0" stroke-width="2" stroke-opacity="0.8"/>
+  <rect x="213" y="88" width="4" height="6" fill="#ff8c14" class="pm"/>
+  <rect x="158" y="154" width="5" height="5" fill="#ff8c14" class="pb"/>
+  <rect x="268" y="154" width="5" height="5" fill="#5ef2a0" class="pc"/>
+
+  <!-- MELCHIOR-1 -->
+  <g transform="translate(145,48)">
+    <polygon points="0,0 140,0 140,34 128,46 12,46 0,34" fill="#e5a020" stroke="#ff8c14" stroke-width="1.5"/>
+    <polygon points="0,0 140,0 140,34 128,46 12,46 0,34" fill="url(#magiStripes)"/>
+    <text x="70" y="29" text-anchor="middle" fill="#050403" font-size="15" class="h">MELCHIOR·1</text>
+  </g>
+
+  <!-- TRIAD CORE -->
+  <g transform="translate(177,112)">
+    <rect width="76" height="28" fill="#050403" stroke="#ff8c14" stroke-width="1.5"/>
+    <text x="38" y="19" text-anchor="middle" fill="#ff8c14" font-size="13" class="h">TRIAD</text>
+  </g>
+
+  <!-- BALTHASAR-2 -->
+  <g transform="translate(26,148)">
+    <polygon points="0,0 112,0 128,16 128,48 0,48" fill="#56d89e" stroke="#ff8c14" stroke-width="1.5"/>
+    <polygon points="0,0 112,0 128,16 128,48 0,48" fill="url(#magiStripes)"/>
+    <text x="62" y="30" text-anchor="middle" fill="#050403" font-size="14" class="h">BALTHASAR·2</text>
+  </g>
+
+  <!-- CASPER-3 -->
+  <g transform="translate(276,148)">
+    <polygon points="16,0 128,0 128,48 0,48 0,16" fill="#56d89e" stroke="#e2e8f0" stroke-width="1.5"/>
+    <polygon points="16,0 128,0 128,48 0,48 0,16" fill="url(#magiStripes)"/>
+    <text x="66" y="30" text-anchor="middle" fill="#050403" font-size="14" class="h">CASPER·3</text>
+  </g>
+
+  <!-- Right Panel: PHASE HARMONICS -->
+  <rect x="430" y="12" width="518" height="196" fill="#090705" stroke="#ff8c14" stroke-opacity="0.45" stroke-width="1"/>
+  <rect x="430" y="12" width="518" height="24" fill="#140c04"/>
+  <line x1="430" y1="36" x2="948" y2="36" stroke="#ff8c14" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="442" y="28" fill="#ff8c14" font-size="11" class="t">PHASE HARMONICS // 同調波形</text>
+  <text x="862" y="28" fill="#38bdf8" font-size="10" class="t">12 TRACES</text>
+
+  <!-- Center axis & calibration ticks -->
+  <line x1="436" y1="121" x2="940" y2="121" stroke="#ff8c14" stroke-opacity="0.25" stroke-dasharray="4 4"/>
+  <text x="442" y="54" fill="#ff8c14" opacity="0.45" font-size="9" class="t">+5.0</text>
+  <text x="442" y="125" fill="#ff8c14" opacity="0.45" font-size="9" class="t"> 0.0</text>
+  <text x="442" y="194" fill="#ff8c14" opacity="0.45" font-size="9" class="t">-5.0</text>
+
+  <!-- Animated spectral sine waves -->
+  <g clip-path="url(#waveClip)" filter="url(#glowS)">
+    <g class="w2" opacity="0.55">
+      <path d="M 420 121 Q 460 55 500 121 T 580 121 T 660 121 T 740 121 T 820 121 T 900 121 T 980 121 T 1060 121 T 1140 121" fill="none" stroke="#38bdf8" stroke-width="1.5"/>
+      <path d="M 432 121 Q 472 55 512 121 T 592 121 T 672 121 T 752 121 T 832 121 T 912 121 T 992 121 T 1072 121 T 1152 121" fill="none" stroke="#818cf8" stroke-width="1.3"/>
+    </g>
+    <g class="w1" opacity="0.85">
+      <path d="M 420 121 Q 460 62 500 121 T 580 121 T 660 121 T 740 121 T 820 121 T 900 121 T 980 121 T 1060 121 T 1140 121" fill="none" stroke="#ff8c14" stroke-width="1.8"/>
+      <path d="M 442 121 Q 482 62 522 121 T 602 121 T 682 121 T 762 121 T 842 121 T 922 121 T 1002 121 T 1082 121 T 1162 121" fill="none" stroke="#ef2318" stroke-width="1.6"/>
+    </g>
+    <g class="w3" opacity="0.7">
+      <path d="M 410 121 Q 450 75 490 121 T 570 121 T 650 121 T 730 121 T 810 121 T 890 121 T 970 121 T 1050 121 T 1130 121" fill="none" stroke="#5ef2a0" stroke-width="1.3"/>
+    </g>
+  </g>
+
+  <rect width="960" height="220" fill="url(#scan2)" pointer-events="none"/>
+</svg>

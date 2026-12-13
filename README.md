@@ -3,10 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/LICENSE-MIT-ff8c14?style=for-the-badge&labelColor=050403" alt="MIT License"></a>
-  <a href="https://github.com/Gozargah/Marzban"><img src="https://img.shields.io/badge/MARZBAN-TEMPLATE-ef2318?style=for-the-badge&labelColor=050403" alt="Marzban"></a>
-  <img src="https://img.shields.io/badge/THEMES-ORIGINAL_%7C_MODERN_%7C_MONO-5ef2a0?style=for-the-badge&labelColor=050403" alt="Themes">
-  <img src="https://img.shields.io/badge/STACK-PURE_HTML%2FCSS%2FJS-38bdf8?style=for-the-badge&labelColor=050403" alt="Zero Build">
+  <img src="assets/nerv-status-bar.svg" alt="NERV Status Modules" width="100%">
 </p>
 
 > [!IMPORTANT]
@@ -39,6 +36,8 @@
 <p align="center"><img src="assets/nerv-divider.svg" width="100%" alt="divider"></p>
 
 ## `02` // SYSTEM MODULES (`FEATURES`)
+
+<p align="center"><img src="assets/nerv-magi-consensus.svg" alt="MAGI Triad Consensus and Phase Harmonics" width="100%"></p>
 
 | MODULE | CODE | TELEMETRY & BEHAVIOR |
 | :--- | :--- | :--- |
@@ -83,19 +82,25 @@ curl -sL https://raw.githubusercontent.com/xanax01d/nerv-marzban-ui/main/decoy/i
 
 <p align="center"><img src="assets/nerv-divider.svg" width="100%" alt="divider"></p>
 
-## `04` // FILE MAP
+## `04` // ARCHITECTURE & FILE MAP
+
+<p align="center"><img src="assets/nerv-architecture.svg" alt="NERV Umbilical Routing Architecture" width="100%"></p>
 
 ```text
 nerv-marzban-ui/
 ├── subscription/
-│   └── index.html        # Marzban Jinja2 subscription UI (NERV / EVA-UI)
+│   └── index.html              # Marzban Jinja2 subscription UI (NERV / EVA-UI)
 ├── decoy/
-│   └── index.html        # EMERGENCY hex overlay + A.T. Field relay decoy
+│   └── index.html              # EMERGENCY hex overlay + A.T. Field relay decoy
 ├── assets/
-│   ├── nerv-banner.svg   # Header SVG banner
-│   ├── nerv-divider.svg  # Hazard stripe divider
-│   └── *-preview.png     # Desktop & mobile screenshots
-├── LICENSE               # MIT License
+│   ├── nerv-banner.svg         # Header SVG banner
+│   ├── nerv-status-bar.svg     # Tactical status badges SVG
+│   ├── nerv-magi-consensus.svg # Triad consensus & phase harmonics SVG
+│   ├── nerv-architecture.svg   # Umbilical routing diagram SVG
+│   ├── nerv-divider.svg        # Hazard stripe divider
+│   ├── nerv-footer.svg         # NERV / MAGI terminal footer SVG
+│   └── *-preview.png           # Desktop & mobile screenshots
+├── LICENSE                     # MIT License
 └── README.md
 ```
 
@@ -110,3 +115,5 @@ nerv-marzban-ui/
 - **Typography:** [Google Fonts](https://fonts.google.com/) (`Shippori Mincho`, `Barlow Condensed`, `League Gothic`, `Share Tech Mono`)
 
 Licensed under the [MIT License](LICENSE).
+
+<p align="center"><img src="assets/nerv-footer.svg" alt="NERV Footer" width="100%"></p>
