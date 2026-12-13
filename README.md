@@ -86,7 +86,7 @@ curl -sL https://raw.githubusercontent.com/xanax01d/nerv-marzban-ui/main/decoy/i
 
 <p align="center"><img src="assets/nerv-sec-04-v2.svg" alt="04 // ARCHITECTURE &amp; FILE MAP" width="100%"></p>
 
-<p align="center"><img src="assets/nerv-architecture.svg" alt="NERV Umbilical Routing Architecture" width="100%"></p>
+<p align="center"><img src="assets/nerv-architecture-v2.svg" alt="NERV Umbilical Routing Architecture" width="100%"></p>
 
 ```text
 nerv-marzban-ui/
@@ -103,7 +103,7 @@ nerv-marzban-ui/
 │   ├── nerv-credits-v1.svg     # Credits & MIT clearance cards SVG
 │   ├── nerv-sec-01..05.svg     # Section header SVGs
 │   ├── nerv-sub-01..03*.svg    # Tactical sub-header SVGs
-│   ├── nerv-architecture.svg   # Umbilical routing diagram SVG
+│   ├── nerv-architecture-v2.svg # Umbilical routing diagram SVG
 │   ├── nerv-divider.svg        # Hazard stripe divider
 │   ├── nerv-end.svg            # NERV / MAGI terminal footer SVG
 │   └── *-preview.png           # Desktop & mobile screenshots

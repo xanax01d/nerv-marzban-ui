@@ -6,6 +6,25 @@
     <pattern id="scan2" width="4" height="4" patternUnits="userSpaceOnUse">
       <rect width="4" height="2" fill="rgba(0,0,0,0.28)"/>
     </pattern>
+    <style>
+      @keyframes dashFlow {
+        from { stroke-dashoffset: 18; }
+        to   { stroke-dashoffset: 0; }
+      }
+      @keyframes clientPkt {
+        0%   { transform: translateX(0px); opacity: 0; }
+        15%  { opacity: 1; }
+        82%  { opacity: 1; }
+        100% { transform: translateX(74px); opacity: 0; }
+      }
+      @keyframes blinkOk {
+        0%, 49% { opacity: 1; }
+        50%, 100% { opacity: 0.4; }
+      }
+      .dash { stroke-dasharray: 5,4; animation: dashFlow 0.7s linear infinite; }
+      .cpkt { animation: clientPkt 1.2s linear infinite; }
+      .bok  { animation: blinkOk 1.8s infinite; }
+    </style>
   </defs>
 
   <rect width="960" height="320" fill="#040302"/>
@@ -16,27 +35,39 @@
   <rect x="2" y="2" width="956" height="28" fill="rgba(255,140,20,0.08)"/>
   <line x1="2" y1="30" x2="958" y2="30" stroke="rgba(255,140,20,0.45)" stroke-width="1"/>
   <text x="16" y="20" fill="#ff9d4c" font-family="monospace" font-weight="700" font-size="12" letter-spacing="1.5">UMBILICAL ROUTING ARCHITECTURE // 経路図</text>
-  <text x="942" y="20" text-anchor="end" fill="#5ef2a0" font-family="monospace" font-weight="700" font-size="11.5">MAGI 3/3 VERIFIED</text>
+  <text x="942" y="20" text-anchor="end" fill="#5ef2a0" font-family="monospace" font-weight="700" font-size="11.5" class="bok">MAGI 3/3 VERIFIED</text>
 
   <!-- Connection Buses -->
   <!-- Client -> Port 443 -->
-  <line x1="210" y1="165" x2="290" y2="165" stroke="#ff8c14" stroke-width="4"/>
-  <rect x="244" y="160" width="10" height="10" fill="#ff9d4c"/>
+  <line x1="210" y1="165" x2="290" y2="165" stroke="#ff8c14" stroke-width="4" stroke-opacity="0.5"/>
+  <rect x="208" y="160" width="10" height="10" fill="#ff9d4c" class="cpkt"/>
 
   <!-- Port 443 -> Branch 1 (Top: Marzban /subscription) -->
-  <path d="M 455 140 L 505 140 L 535 82 L 590 82" fill="none" stroke="#38bdf8" stroke-width="3"/>
-  <line x1="770" y1="82" x2="815" y2="82" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="5,4"/>
-  <rect x="558" y="77" width="9" height="9" fill="#38bdf8"/>
+  <path id="bus-sub" d="M 455 140 L 505 140 L 535 82 L 590 82" fill="none" stroke="#38bdf8" stroke-width="3" stroke-opacity="0.55"/>
+  <rect x="-4.5" y="-4.5" width="9" height="9" fill="#38bdf8">
+    <animateMotion dur="1.6s" repeatCount="indefinite" begin="0s">
+      <mpath href="#bus-sub"/>
+    </animateMotion>
+  </rect>
+  <line x1="770" y1="82" x2="815" y2="82" stroke="#38bdf8" stroke-width="2.5" class="dash"/>
 
   <!-- Port 443 -> Branch 2 (Middle: VPN Xray Core) -->
-  <line x1="455" y1="165" x2="590" y2="165" stroke="#5ef2a0" stroke-width="3"/>
-  <line x1="770" y1="165" x2="815" y2="165" stroke="#5ef2a0" stroke-width="2.5" stroke-dasharray="5,4"/>
-  <rect x="520" y="160" width="9" height="9" fill="#5ef2a0"/>
+  <path id="bus-xray" d="M 455 165 L 590 165" fill="none" stroke="#5ef2a0" stroke-width="3" stroke-opacity="0.55"/>
+  <rect x="-4.5" y="-4.5" width="9" height="9" fill="#5ef2a0">
+    <animateMotion dur="1.3s" repeatCount="indefinite" begin="0.35s">
+      <mpath href="#bus-xray"/>
+    </animateMotion>
+  </rect>
+  <line x1="770" y1="165" x2="815" y2="165" stroke="#5ef2a0" stroke-width="2.5" class="dash"/>
 
   <!-- Port 443 -> Branch 3 (Bottom: Decoy / EMERGENCY) -->
-  <path d="M 455 190 L 505 190 L 535 248 L 590 248" fill="none" stroke="#ef2318" stroke-width="3"/>
-  <line x1="770" y1="248" x2="815" y2="248" stroke="#ef2318" stroke-width="2.5" stroke-dasharray="5,4"/>
-  <rect x="558" y="243" width="9" height="9" fill="#ef2318"/>
+  <path id="bus-decoy" d="M 455 190 L 505 190 L 535 248 L 590 248" fill="none" stroke="#ef2318" stroke-width="3" stroke-opacity="0.55"/>
+  <rect x="-4.5" y="-4.5" width="9" height="9" fill="#ef2318">
+    <animateMotion dur="1.6s" repeatCount="indefinite" begin="0.7s">
+      <mpath href="#bus-decoy"/>
+    </animateMotion>
+  </rect>
+  <line x1="770" y1="248" x2="815" y2="248" stroke="#ef2318" stroke-width="2.5" class="dash"/>
 
   <!-- Node 1: CLIENT UNIT -->
   <g transform="translate(30, 122)">
@@ -49,8 +80,9 @@
 
   <!-- Node 2: NGINX :443 SNI ROUTER -->
   <g transform="translate(290, 110)">
-    <polygon points="0,0 145,0 165,20 165,110 0,110" fill="#090705" stroke="#ff9d4c" stroke-width="2"/>
-    <rect width="145" height="20" fill="#ff8c14"/>
+    <polygon points="0,0 145,0 165,20 165,110 0,110" fill="#090705"/>
+    <polygon points="0,0 145,0 165,20 0,20" fill="#ff8c14"/>
+    <polygon points="0,0 145,0 165,20 165,110 0,110" fill="none" stroke="#ff9d4c" stroke-width="2"/>
     <text x="10" y="14" fill="#000" font-family="monospace" font-weight="700" font-size="11">PORT 443 // SNI</text>
     <text x="82" y="50" text-anchor="middle" fill="#ff9d4c" font-family="Impact, sans-serif" font-size="22" letter-spacing="1">NGINX STREAM</text>
     <text x="82" y="70" text-anchor="middle" fill="#fed7aa" font-family="monospace" font-size="10.5">SSL_PREREAD MULTIPLEX</text>
@@ -93,5 +125,5 @@
   <text x="874" y="246" text-anchor="middle" fill="#ff4d3b" font-family="monospace" font-weight="700" font-size="11">非常事態</text>
   <text x="874" y="261" text-anchor="middle" fill="#fca5a5" font-family="monospace" font-size="9.5">EMERGENCY → A.T.</text>
 
-  <rect width="960" height="320" fill="url(#scan2)"/>
+  <rect width="960" height="320" fill="url(#scan2)" pointer-events="none"/>
 </svg>
