@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NERV // {{ user.username }} — FFM-01</title>
+  <title>NERV // {{ user.username }}</title>
   <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -742,7 +742,7 @@
       <div class="brand">
         <div class="brand-jp">特務機関</div>
         <div>
-          <div class="brand-title">NERV // FFM-01 TELEMETRY</div>
+          <div class="brand-title" id="brand-title">NERV // TELEMETRY</div>
           <div class="brand-sub">UNIT: {{ user.username }} · MAGI-01 LINK</div>
         </div>
       </div>
@@ -828,8 +828,8 @@
           </div>
           <div class="kpi">
             <div class="kpi-top"><span>CLUSTER</span><span class="tag-blue">PATTERN: BLUE</span></div>
-            <div class="kpi-val" style="color:#fff;">FFM-01</div>
-            <div class="kpi-sub">DE-CENTRAL // 443</div>
+            <div class="kpi-val" id="cluster-name" style="color:#fff;">NODE-01</div>
+            <div class="kpi-sub" id="cluster-sub">— // 443</div>
           </div>
           <div class="kpi">
             <div class="kpi-top"><span>CHANNELS</span><span class="jp">深度</span></div>
@@ -1189,10 +1189,36 @@
     // Deep links & QR
     const subUrl = "{{ user.subscription_url }}";
     const subB64 = btoa(unescape(encodeURIComponent(subUrl)));
+    // Dynamic node & cluster detection from subscription_url and first link remark
+    let nodeHost = window.location.hostname || "edge-node";
+    let nodePort = window.location.port || "443";
+    try {
+      const u = new URL(subUrl);
+      nodeHost = u.hostname || nodeHost;
+      nodePort = u.port || (u.protocol === "https:" ? "443" : "80");
+    } catch {}
+    let nodeName = nodeHost.split(".")[0].toUpperCase() || "NODE-01";
+    const firstNodeEl = document.querySelector(".node-name");
+    if (firstNodeEl && firstNodeEl.dataset.link) {
+      const hIdx = firstNodeEl.dataset.link.indexOf("#");
+      if (hIdx !== -1) {
+        try {
+          const remark = decodeURIComponent(firstNodeEl.dataset.link.slice(hIdx + 1));
+          const part = remark.split("|")[0].replace(/[^A-Za-z0-9_-]+/g, " ").trim();
+          if (part) nodeName = part.toUpperCase();
+        } catch {}
+      }
+    }
+    document.title = `NERV // {{ user.username }} — ${nodeName}`;
+    document.getElementById("brand-title").textContent = `NERV // ${nodeName} TELEMETRY`;
+    document.getElementById("cluster-name").textContent = nodeName;
+    document.getElementById("cluster-sub").textContent = `${nodeHost} // ${nodePort}`;
+
     document.getElementById("btn-happ").href = "happ://add/" + subUrl;
     document.getElementById("btn-v2rayng").href = "v2rayng://install-config?url=" + encodeURIComponent(subUrl);
-    document.getElementById("btn-hiddify").href = "hiddify://import/" + subUrl + "#FFM-01";
-    document.getElementById("btn-streisand").href = "streisand://import/" + subUrl;
+    document.getElementById("btn-hiddify").href = "hiddify://import/" + subUrl + "#" + encodeURIComponent(nodeName);
+    document.getElementById("btn-streisand").href = "streisand://import/" + subUrl;
+
     document.getElementById("btn-shadowrocket").href = "sub://" + subB64;
     document.getElementById("btn-clash").href = "clash://install-config?url=" + encodeURIComponent(subUrl);
 

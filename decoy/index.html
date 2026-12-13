@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NERV // FFM-01 — Telemetry Relay</title>
+  <title>NERV // Edge Telemetry Relay</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=Share+Tech+Mono&family=Shippori+Mincho:wght@800&display=swap" rel="stylesheet">
@@ -166,7 +166,7 @@
       <div class="emg-left">
         <span class="emg-jp">非常事態</span>
         <span class="emg-title">EMERGENCY</span>
-        <span class="emg-code">FFM-01 · SECTOR 9</span>
+        <span class="emg-code" id="emg-code">NODE · SECTOR 9</span>
         <span class="emg-msg">Direct public browsing restricted. Mutual TLS authentication required to proceed.</span>
       </div>
       <button class="ack-btn" onclick="dismissEmergency()">ACKNOWLEDGE</button>
@@ -178,7 +178,7 @@
   <div class="stage">
     <div class="panel">
       <div class="head">
-        <span>A.T. FIELD MONITOR // FFM-01</span>
+        <span id="at-head">A.T. FIELD MONITOR // EDGE</span>
         <span style="color:#5ef2a0;">● ONLINE</span>
       </div>
       <div class="hazard"></div>
@@ -190,7 +190,7 @@
           Public directory indexing is disabled; control endpoints require mutual TLS authentication.
         </p>
         <div class="grid">
-          <div class="cell"><span>CLUSTER</span><strong>de-ffm-edge01</strong></div>
+          <div class="cell"><span>CLUSTER</span><strong id="cluster-host">edge-node</strong></div>
           <div class="cell"><span>TRANSPORT</span><strong style="color:#38bdf8;">TLS 1.3 / H2</strong></div>
           <div class="cell"><span>UTC CLOCK</span><strong id="clk" style="color:#ff9d4c;">--:--:--</strong></div>
         </div>
@@ -330,6 +330,13 @@
     }
 
     // --- Main A.T. Field Relay Panel ---
+    const host = window.location.hostname || "edge-node";
+    const nodeCode = host.split(".")[0].toUpperCase() || "EDGE";
+    document.title = `NERV // ${nodeCode} — Telemetry Relay`;
+    document.getElementById("emg-code").textContent = `${nodeCode} · SECTOR 9`;
+    document.getElementById("at-head").textContent = `A.T. FIELD MONITOR // ${nodeCode}`;
+    document.getElementById("cluster-host").textContent = host;
+
     const clk = document.getElementById("clk");
     setInterval(() => { clk.textContent = new Date().toISOString().slice(11, 19); }, 500);
     clk.textContent = new Date().toISOString().slice(11, 19);
